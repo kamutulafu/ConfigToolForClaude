@@ -1,4 +1,4 @@
-﻿
+
 namespace 便携式气体检测仪通用配置工具
 {
     partial class mainMenu
@@ -159,9 +159,10 @@ namespace 便携式气体检测仪通用配置工具
             // btn_com_conect
             // 
             this.btn_com_conect.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_com_conect.Location = new System.Drawing.Point(10, 879);
+            this.btn_com_conect.Location = new System.Drawing.Point(8, 732);
+            this.btn_com_conect.Margin = new System.Windows.Forms.Padding(2);
             this.btn_com_conect.Name = "btn_com_conect";
-            this.btn_com_conect.Size = new System.Drawing.Size(192, 44);
+            this.btn_com_conect.Size = new System.Drawing.Size(160, 37);
             this.btn_com_conect.TabIndex = 1;
             this.btn_com_conect.Text = "连接设备(&a)";
             this.btn_com_conect.UseVisualStyleBackColor = true;
@@ -175,9 +176,11 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox1.Controls.Add(this.btn_com_discon);
             this.groupBox1.Controls.Add(this.btn_com_conect);
             this.groupBox1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.groupBox1.Location = new System.Drawing.Point(12, 1);
+            this.groupBox1.Location = new System.Drawing.Point(10, 1);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(429, 936);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox1.Size = new System.Drawing.Size(358, 780);
             this.groupBox1.TabIndex = 4;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "通讯信息";
@@ -186,9 +189,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.cmb_COM.Font = new System.Drawing.Font("宋体", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.cmb_COM.FormattingEnabled = true;
-            this.cmb_COM.Location = new System.Drawing.Point(105, 823);
+            this.cmb_COM.Location = new System.Drawing.Point(88, 686);
+            this.cmb_COM.Margin = new System.Windows.Forms.Padding(2);
             this.cmb_COM.Name = "cmb_COM";
-            this.cmb_COM.Size = new System.Drawing.Size(318, 29);
+            this.cmb_COM.Size = new System.Drawing.Size(266, 25);
             this.cmb_COM.TabIndex = 8;
             this.cmb_COM.SelectedIndexChanged += new System.EventHandler(this.comboBox2_SelectedIndexChanged);
             // 
@@ -196,22 +200,24 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label13.Location = new System.Drawing.Point(6, 823);
+            this.label13.Location = new System.Drawing.Point(5, 686);
+            this.label13.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(106, 24);
+            this.label13.Size = new System.Drawing.Size(89, 20);
             this.label13.TabIndex = 7;
             this.label13.Text = "端口号：";
             // 
             // lsb_opinfo
             // 
-            this.lsb_opinfo.BackColor = System.Drawing.SystemColors.Info;
+            this.lsb_opinfo.BackColor = System.Drawing.Color.White;
             this.lsb_opinfo.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
             this.lsb_opinfo.Font = new System.Drawing.Font("宋体", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.lsb_opinfo.FormattingEnabled = true;
             this.lsb_opinfo.ItemHeight = 21;
-            this.lsb_opinfo.Location = new System.Drawing.Point(6, 33);
+            this.lsb_opinfo.Location = new System.Drawing.Point(5, 28);
+            this.lsb_opinfo.Margin = new System.Windows.Forms.Padding(2);
             this.lsb_opinfo.Name = "lsb_opinfo";
-            this.lsb_opinfo.Size = new System.Drawing.Size(417, 760);
+            this.lsb_opinfo.Size = new System.Drawing.Size(348, 634);
             this.lsb_opinfo.TabIndex = 6;
             this.lsb_opinfo.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.lsb_opinfo_DrawItem);
             // 
@@ -219,9 +225,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.btn_com_discon.Enabled = false;
             this.btn_com_discon.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_com_discon.Location = new System.Drawing.Point(233, 879);
+            this.btn_com_discon.Location = new System.Drawing.Point(194, 732);
+            this.btn_com_discon.Margin = new System.Windows.Forms.Padding(2);
             this.btn_com_discon.Name = "btn_com_discon";
-            this.btn_com_discon.Size = new System.Drawing.Size(190, 44);
+            this.btn_com_discon.Size = new System.Drawing.Size(158, 37);
             this.btn_com_discon.TabIndex = 5;
             this.btn_com_discon.Text = "断开设备(&s)";
             this.btn_com_discon.UseVisualStyleBackColor = true;
@@ -236,9 +243,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.lbl_yxsj.AutoSize = true;
             this.lbl_yxsj.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.lbl_yxsj.Location = new System.Drawing.Point(23, 206);
+            this.lbl_yxsj.Location = new System.Drawing.Point(19, 169);
+            this.lbl_yxsj.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_yxsj.Name = "lbl_yxsj";
-            this.lbl_yxsj.Size = new System.Drawing.Size(166, 24);
+            this.lbl_yxsj.Size = new System.Drawing.Size(139, 20);
             this.lbl_yxsj.TabIndex = 27;
             this.lbl_yxsj.Text = "运行时间(h)：";
             // 
@@ -255,9 +263,11 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox2.Controls.Add(this.cmb_sbxh);
             this.groupBox2.Enabled = false;
             this.groupBox2.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.groupBox2.Location = new System.Drawing.Point(447, 1);
+            this.groupBox2.Location = new System.Drawing.Point(372, 1);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(871, 936);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox2.Size = new System.Drawing.Size(726, 780);
             this.groupBox2.TabIndex = 9;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "配置信息";
@@ -266,20 +276,23 @@ namespace 便携式气体检测仪通用配置工具
             // groupBox14
             // 
             this.groupBox14.Controls.Add(this.txb_bzxx);
-            this.groupBox14.Location = new System.Drawing.Point(568, 653);
+            this.groupBox14.Location = new System.Drawing.Point(473, 544);
+            this.groupBox14.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox14.Name = "groupBox14";
-            this.groupBox14.Size = new System.Drawing.Size(297, 220);
+            this.groupBox14.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox14.Size = new System.Drawing.Size(248, 183);
             this.groupBox14.TabIndex = 142;
             this.groupBox14.TabStop = false;
             this.groupBox14.Text = "备注信息";
             // 
             // txb_bzxx
             // 
-            this.txb_bzxx.BackColor = System.Drawing.SystemColors.Info;
-            this.txb_bzxx.Location = new System.Drawing.Point(6, 29);
+            this.txb_bzxx.BackColor = System.Drawing.Color.White;
+            this.txb_bzxx.Location = new System.Drawing.Point(5, 24);
+            this.txb_bzxx.Margin = new System.Windows.Forms.Padding(2);
             this.txb_bzxx.Multiline = true;
             this.txb_bzxx.Name = "txb_bzxx";
-            this.txb_bzxx.Size = new System.Drawing.Size(284, 185);
+            this.txb_bzxx.Size = new System.Drawing.Size(237, 155);
             this.txb_bzxx.TabIndex = 147;
             this.txb_bzxx.TextChanged += new System.EventHandler(this.txb_bzxx_TextChanged);
             // 
@@ -287,18 +300,20 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label28.AutoSize = true;
             this.label28.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label28.Location = new System.Drawing.Point(6, 32);
+            this.label28.Location = new System.Drawing.Point(5, 27);
+            this.label28.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label28.Name = "label28";
-            this.label28.Size = new System.Drawing.Size(130, 24);
+            this.label28.Size = new System.Drawing.Size(109, 20);
             this.label28.TabIndex = 146;
             this.label28.Text = "配置文件：";
             // 
             // btn_drsz
             // 
             this.btn_drsz.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_drsz.Location = new System.Drawing.Point(705, 22);
+            this.btn_drsz.Location = new System.Drawing.Point(588, 18);
+            this.btn_drsz.Margin = new System.Windows.Forms.Padding(2);
             this.btn_drsz.Name = "btn_drsz";
-            this.btn_drsz.Size = new System.Drawing.Size(150, 45);
+            this.btn_drsz.Size = new System.Drawing.Size(125, 38);
             this.btn_drsz.TabIndex = 77;
             this.btn_drsz.Text = "导入配置";
             this.btn_drsz.UseVisualStyleBackColor = true;
@@ -308,9 +323,11 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.groupBox13.Controls.Add(this.btf_cgqref);
             this.groupBox13.Controls.Add(this.checkedListBox1);
-            this.groupBox13.Location = new System.Drawing.Point(568, 312);
+            this.groupBox13.Location = new System.Drawing.Point(473, 260);
+            this.groupBox13.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox13.Name = "groupBox13";
-            this.groupBox13.Size = new System.Drawing.Size(297, 336);
+            this.groupBox13.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox13.Size = new System.Drawing.Size(248, 280);
             this.groupBox13.TabIndex = 146;
             this.groupBox13.TabStop = false;
             this.groupBox13.Text = "配置传感器";
@@ -319,9 +336,10 @@ namespace 便携式气体检测仪通用配置工具
             // btf_cgqref
             // 
             this.btf_cgqref.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btf_cgqref.Location = new System.Drawing.Point(6, 285);
+            this.btf_cgqref.Location = new System.Drawing.Point(5, 238);
+            this.btf_cgqref.Margin = new System.Windows.Forms.Padding(2);
             this.btf_cgqref.Name = "btf_cgqref";
-            this.btf_cgqref.Size = new System.Drawing.Size(285, 45);
+            this.btf_cgqref.Size = new System.Drawing.Size(238, 38);
             this.btf_cgqref.TabIndex = 147;
             this.btf_cgqref.Text = "从原机读取";
             this.btf_cgqref.UseVisualStyleBackColor = true;
@@ -329,12 +347,13 @@ namespace 便携式气体检测仪通用配置工具
             // 
             // checkedListBox1
             // 
-            this.checkedListBox1.BackColor = System.Drawing.SystemColors.Info;
+            this.checkedListBox1.BackColor = System.Drawing.Color.White;
             this.checkedListBox1.Font = new System.Drawing.Font("宋体", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.checkedListBox1.FormattingEnabled = true;
-            this.checkedListBox1.Location = new System.Drawing.Point(5, 29);
+            this.checkedListBox1.Location = new System.Drawing.Point(4, 24);
+            this.checkedListBox1.Margin = new System.Windows.Forms.Padding(2);
             this.checkedListBox1.Name = "checkedListBox1";
-            this.checkedListBox1.Size = new System.Drawing.Size(286, 256);
+            this.checkedListBox1.Size = new System.Drawing.Size(239, 207);
             this.checkedListBox1.TabIndex = 2;
             this.checkedListBox1.MouseClick += new System.Windows.Forms.MouseEventHandler(this.checkedListBox1_MouseClick);
             this.checkedListBox1.SelectedIndexChanged += new System.EventHandler(this.checkedListBox1_SelectedIndexChanged);
@@ -342,9 +361,10 @@ namespace 便携式气体检测仪通用配置工具
             // btn_pzcgq
             // 
             this.btn_pzcgq.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_pzcgq.Location = new System.Drawing.Point(568, 879);
+            this.btn_pzcgq.Location = new System.Drawing.Point(473, 732);
+            this.btn_pzcgq.Margin = new System.Windows.Forms.Padding(2);
             this.btn_pzcgq.Name = "btn_pzcgq";
-            this.btn_pzcgq.Size = new System.Drawing.Size(297, 45);
+            this.btn_pzcgq.Size = new System.Drawing.Size(248, 38);
             this.btn_pzcgq.TabIndex = 114;
             this.btn_pzcgq.Text = "配置传感器";
             this.btn_pzcgq.UseVisualStyleBackColor = true;
@@ -374,9 +394,11 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox4.Controls.Add(this.label20);
             this.groupBox4.Controls.Add(this.label19);
             this.groupBox4.Controls.Add(this.label18);
-            this.groupBox4.Location = new System.Drawing.Point(6, 67);
+            this.groupBox4.Location = new System.Drawing.Point(5, 56);
+            this.groupBox4.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(859, 239);
+            this.groupBox4.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox4.Size = new System.Drawing.Size(716, 199);
             this.groupBox4.TabIndex = 49;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "配置设备";
@@ -385,9 +407,10 @@ namespace 便携式气体检测仪通用配置工具
             // txb_sbxh
             // 
             this.txb_sbxh.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_sbxh.Location = new System.Drawing.Point(136, 31);
+            this.txb_sbxh.Location = new System.Drawing.Point(113, 26);
+            this.txb_sbxh.Margin = new System.Windows.Forms.Padding(2);
             this.txb_sbxh.Name = "txb_sbxh";
-            this.txb_sbxh.Size = new System.Drawing.Size(115, 35);
+            this.txb_sbxh.Size = new System.Drawing.Size(96, 30);
             this.txb_sbxh.TabIndex = 77;
             this.txb_sbxh.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_sbxh.TextChanged += new System.EventHandler(this.txb_sbxh_TextChanged);
@@ -403,9 +426,10 @@ namespace 便携式气体检测仪通用配置工具
             "10分钟",
             "15分钟",
             "OFF"});
-            this.cmb_xpsj.Location = new System.Drawing.Point(699, 86);
+            this.cmb_xpsj.Location = new System.Drawing.Point(582, 72);
+            this.cmb_xpsj.Margin = new System.Windows.Forms.Padding(2);
             this.cmb_xpsj.Name = "cmb_xpsj";
-            this.cmb_xpsj.Size = new System.Drawing.Size(149, 32);
+            this.cmb_xpsj.Size = new System.Drawing.Size(125, 28);
             this.cmb_xpsj.TabIndex = 76;
             this.cmb_xpsj.SelectedIndexChanged += new System.EventHandler(this.cmb_xpsj_SelectedIndexChanged);
             // 
@@ -422,18 +446,20 @@ namespace 便携式气体检测仪通用配置工具
             "38400",
             "57600",
             "115200"});
-            this.cmb_btl.Location = new System.Drawing.Point(700, 31);
+            this.cmb_btl.Location = new System.Drawing.Point(583, 26);
+            this.cmb_btl.Margin = new System.Windows.Forms.Padding(2);
             this.cmb_btl.Name = "cmb_btl";
-            this.cmb_btl.Size = new System.Drawing.Size(149, 32);
+            this.cmb_btl.Size = new System.Drawing.Size(125, 28);
             this.cmb_btl.TabIndex = 75;
             this.cmb_btl.SelectedIndexChanged += new System.EventHandler(this.cmb_btl_SelectedIndexChanged);
             // 
             // ckb_bh
             // 
             this.ckb_bh.AutoSize = true;
-            this.ckb_bh.Location = new System.Drawing.Point(459, 199);
+            this.ckb_bh.Location = new System.Drawing.Point(382, 166);
+            this.ckb_bh.Margin = new System.Windows.Forms.Padding(2);
             this.ckb_bh.Name = "ckb_bh";
-            this.ckb_bh.Size = new System.Drawing.Size(84, 28);
+            this.ckb_bh.Size = new System.Drawing.Size(71, 24);
             this.ckb_bh.TabIndex = 74;
             this.ckb_bh.Text = "备货";
             this.ckb_bh.UseVisualStyleBackColor = true;
@@ -442,9 +468,10 @@ namespace 便携式气体检测仪通用配置工具
             // btn_sbcc
             // 
             this.btn_sbcc.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_sbcc.Location = new System.Drawing.Point(584, 189);
+            this.btn_sbcc.Location = new System.Drawing.Point(487, 158);
+            this.btn_sbcc.Margin = new System.Windows.Forms.Padding(2);
             this.btn_sbcc.Name = "btn_sbcc";
-            this.btn_sbcc.Size = new System.Drawing.Size(264, 45);
+            this.btn_sbcc.Size = new System.Drawing.Size(220, 38);
             this.btn_sbcc.TabIndex = 49;
             this.btn_sbcc.Text = "设备出厂";
             this.btn_sbcc.UseVisualStyleBackColor = true;
@@ -458,18 +485,20 @@ namespace 便携式气体检测仪通用配置工具
             "关闭",
             "报警存储",
             "循环存储"});
-            this.cmb_ccfs.Location = new System.Drawing.Point(699, 141);
+            this.cmb_ccfs.Location = new System.Drawing.Point(582, 118);
+            this.cmb_ccfs.Margin = new System.Windows.Forms.Padding(2);
             this.cmb_ccfs.Name = "cmb_ccfs";
-            this.cmb_ccfs.Size = new System.Drawing.Size(149, 32);
+            this.cmb_ccfs.Size = new System.Drawing.Size(125, 28);
             this.cmb_ccfs.TabIndex = 73;
             this.cmb_ccfs.SelectedIndexChanged += new System.EventHandler(this.cmb_ccfs_SelectedIndexChanged);
             // 
             // txb_ccts
             // 
             this.txb_ccts.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_ccts.Location = new System.Drawing.Point(418, 141);
+            this.txb_ccts.Location = new System.Drawing.Point(348, 118);
+            this.txb_ccts.Margin = new System.Windows.Forms.Padding(2);
             this.txb_ccts.Name = "txb_ccts";
-            this.txb_ccts.Size = new System.Drawing.Size(115, 35);
+            this.txb_ccts.Size = new System.Drawing.Size(96, 30);
             this.txb_ccts.TabIndex = 70;
             this.txb_ccts.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_ccts.TextChanged += new System.EventHandler(this.txb_ccts_TextChanged);
@@ -478,9 +507,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label26.AutoSize = true;
             this.label26.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label26.Location = new System.Drawing.Point(298, 144);
+            this.label26.Location = new System.Drawing.Point(248, 120);
+            this.label26.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label26.Name = "label26";
-            this.label26.Size = new System.Drawing.Size(130, 24);
+            this.label26.Size = new System.Drawing.Size(109, 20);
             this.label26.TabIndex = 69;
             this.label26.Text = "存储条数：";
             // 
@@ -488,18 +518,20 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label25.AutoSize = true;
             this.label25.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label25.Location = new System.Drawing.Point(580, 144);
+            this.label25.Location = new System.Drawing.Point(483, 120);
+            this.label25.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(130, 24);
+            this.label25.Size = new System.Drawing.Size(109, 20);
             this.label25.TabIndex = 67;
             this.label25.Text = "存储方式：";
             // 
             // txb_ccsj
             // 
             this.txb_ccsj.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_ccsj.Location = new System.Drawing.Point(137, 141);
+            this.txb_ccsj.Location = new System.Drawing.Point(114, 118);
+            this.txb_ccsj.Margin = new System.Windows.Forms.Padding(2);
             this.txb_ccsj.Name = "txb_ccsj";
-            this.txb_ccsj.Size = new System.Drawing.Size(115, 35);
+            this.txb_ccsj.Size = new System.Drawing.Size(96, 30);
             this.txb_ccsj.TabIndex = 66;
             this.txb_ccsj.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_ccsj.TextChanged += new System.EventHandler(this.txb_ccsj_TextChanged);
@@ -507,9 +539,10 @@ namespace 便携式气体检测仪通用配置工具
             // txb_txid
             // 
             this.txb_txid.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_txid.Location = new System.Drawing.Point(137, 86);
+            this.txb_txid.Location = new System.Drawing.Point(114, 72);
+            this.txb_txid.Margin = new System.Windows.Forms.Padding(2);
             this.txb_txid.Name = "txb_txid";
-            this.txb_txid.Size = new System.Drawing.Size(115, 35);
+            this.txb_txid.Size = new System.Drawing.Size(96, 30);
             this.txb_txid.TabIndex = 64;
             this.txb_txid.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_txid.TextChanged += new System.EventHandler(this.txb_txid_TextChanged);
@@ -518,9 +551,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label22.AutoSize = true;
             this.label22.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label22.Location = new System.Drawing.Point(585, 34);
+            this.label22.Location = new System.Drawing.Point(488, 28);
+            this.label22.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(106, 24);
+            this.label22.Size = new System.Drawing.Size(89, 20);
             this.label22.TabIndex = 63;
             this.label22.Text = "波特率：";
             // 
@@ -528,18 +562,20 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label24.AutoSize = true;
             this.label24.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label24.Location = new System.Drawing.Point(13, 89);
+            this.label24.Location = new System.Drawing.Point(11, 74);
+            this.label24.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label24.Name = "label24";
-            this.label24.Size = new System.Drawing.Size(94, 24);
+            this.label24.Size = new System.Drawing.Size(79, 20);
             this.label24.TabIndex = 62;
             this.label24.Text = "通讯ID:";
             // 
             // txb_kjys
             // 
             this.txb_kjys.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_kjys.Location = new System.Drawing.Point(418, 86);
+            this.txb_kjys.Location = new System.Drawing.Point(348, 72);
+            this.txb_kjys.Margin = new System.Windows.Forms.Padding(2);
             this.txb_kjys.Name = "txb_kjys";
-            this.txb_kjys.Size = new System.Drawing.Size(115, 35);
+            this.txb_kjys.Size = new System.Drawing.Size(96, 30);
             this.txb_kjys.TabIndex = 59;
             this.txb_kjys.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_kjys.TextChanged += new System.EventHandler(this.txb_kjys_TextChanged);
@@ -548,9 +584,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.txb_timefac.Enabled = false;
             this.txb_timefac.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_timefac.Location = new System.Drawing.Point(136, 196);
+            this.txb_timefac.Location = new System.Drawing.Point(113, 163);
+            this.txb_timefac.Margin = new System.Windows.Forms.Padding(2);
             this.txb_timefac.Name = "txb_timefac";
-            this.txb_timefac.Size = new System.Drawing.Size(265, 35);
+            this.txb_timefac.Size = new System.Drawing.Size(222, 30);
             this.txb_timefac.TabIndex = 58;
             this.txb_timefac.Text = "1970/1/1 8:00:00";
             this.txb_timefac.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -558,9 +595,10 @@ namespace 便携式气体检测仪通用配置工具
             // txb_ver
             // 
             this.txb_ver.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_ver.Location = new System.Drawing.Point(418, 31);
+            this.txb_ver.Location = new System.Drawing.Point(348, 26);
+            this.txb_ver.Margin = new System.Windows.Forms.Padding(2);
             this.txb_ver.Name = "txb_ver";
-            this.txb_ver.Size = new System.Drawing.Size(115, 35);
+            this.txb_ver.Size = new System.Drawing.Size(96, 30);
             this.txb_ver.TabIndex = 57;
             this.txb_ver.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_ver.TextChanged += new System.EventHandler(this.txb_ver_TextChanged);
@@ -569,9 +607,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label23.AutoSize = true;
             this.label23.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label23.Location = new System.Drawing.Point(298, 34);
+            this.label23.Location = new System.Drawing.Point(248, 28);
+            this.label23.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label23.Name = "label23";
-            this.label23.Size = new System.Drawing.Size(106, 24);
+            this.label23.Size = new System.Drawing.Size(89, 20);
             this.label23.TabIndex = 56;
             this.label23.Text = "版本号：";
             // 
@@ -579,9 +618,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label17.AutoSize = true;
             this.label17.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label17.Location = new System.Drawing.Point(13, 34);
+            this.label17.Location = new System.Drawing.Point(11, 28);
+            this.label17.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(130, 24);
+            this.label17.Size = new System.Drawing.Size(109, 20);
             this.label17.TabIndex = 55;
             this.label17.Text = "设备型号：";
             // 
@@ -589,9 +629,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label21.AutoSize = true;
             this.label21.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label21.Location = new System.Drawing.Point(13, 144);
+            this.label21.Location = new System.Drawing.Point(11, 120);
+            this.label21.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(130, 24);
+            this.label21.Size = new System.Drawing.Size(109, 20);
             this.label21.TabIndex = 54;
             this.label21.Text = "存储时间：";
             // 
@@ -599,9 +640,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label20.AutoSize = true;
             this.label20.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label20.Location = new System.Drawing.Point(13, 199);
+            this.label20.Location = new System.Drawing.Point(11, 166);
+            this.label20.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(130, 24);
+            this.label20.Size = new System.Drawing.Size(109, 20);
             this.label20.TabIndex = 53;
             this.label20.Text = "出货时间：";
             // 
@@ -609,9 +651,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label19.AutoSize = true;
             this.label19.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label19.Location = new System.Drawing.Point(580, 89);
+            this.label19.Location = new System.Drawing.Point(483, 74);
+            this.label19.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(130, 24);
+            this.label19.Size = new System.Drawing.Size(109, 20);
             this.label19.TabIndex = 52;
             this.label19.Text = "息屏时间：";
             // 
@@ -619,18 +662,20 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label18.AutoSize = true;
             this.label18.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label18.Location = new System.Drawing.Point(298, 89);
+            this.label18.Location = new System.Drawing.Point(248, 74);
+            this.label18.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(130, 24);
+            this.label18.Size = new System.Drawing.Size(109, 20);
             this.label18.TabIndex = 51;
             this.label18.Text = "开机延时：";
             // 
             // btn_dcsj
             // 
             this.btn_dcsj.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_dcsj.Location = new System.Drawing.Point(550, 22);
+            this.btn_dcsj.Location = new System.Drawing.Point(458, 18);
+            this.btn_dcsj.Margin = new System.Windows.Forms.Padding(2);
             this.btn_dcsj.Name = "btn_dcsj";
-            this.btn_dcsj.Size = new System.Drawing.Size(150, 45);
+            this.btn_dcsj.Size = new System.Drawing.Size(125, 38);
             this.btn_dcsj.TabIndex = 71;
             this.btn_dcsj.Text = "保存配置";
             this.btn_dcsj.UseVisualStyleBackColor = true;
@@ -644,9 +689,11 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox7.Controls.Add(this.groupBox11);
             this.groupBox7.Controls.Add(this.groupBox10);
             this.groupBox7.Controls.Add(this.groupBox9);
-            this.groupBox7.Location = new System.Drawing.Point(6, 312);
+            this.groupBox7.Location = new System.Drawing.Point(5, 260);
+            this.groupBox7.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox7.Name = "groupBox7";
-            this.groupBox7.Size = new System.Drawing.Size(556, 618);
+            this.groupBox7.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox7.Size = new System.Drawing.Size(463, 515);
             this.groupBox7.TabIndex = 113;
             this.groupBox7.TabStop = false;
             this.groupBox7.Text = "配置传感器";
@@ -659,9 +706,11 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox12.Controls.Add(this.txb_pbxsz);
             this.groupBox12.Controls.Add(this.label15);
             this.groupBox12.Controls.Add(this.label16);
-            this.groupBox12.Location = new System.Drawing.Point(7, 448);
+            this.groupBox12.Location = new System.Drawing.Point(6, 373);
+            this.groupBox12.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox12.Name = "groupBox12";
-            this.groupBox12.Size = new System.Drawing.Size(546, 113);
+            this.groupBox12.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox12.Size = new System.Drawing.Size(455, 94);
             this.groupBox12.TabIndex = 141;
             this.groupBox12.TabStop = false;
             this.groupBox12.Text = "屏蔽值设置";
@@ -670,9 +719,10 @@ namespace 便携式气体检测仪通用配置工具
             // txb_pbzdz
             // 
             this.txb_pbzdz.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_pbzdz.Location = new System.Drawing.Point(169, 73);
+            this.txb_pbzdz.Location = new System.Drawing.Point(141, 61);
+            this.txb_pbzdz.Margin = new System.Windows.Forms.Padding(2);
             this.txb_pbzdz.Name = "txb_pbzdz";
-            this.txb_pbzdz.Size = new System.Drawing.Size(111, 35);
+            this.txb_pbzdz.Size = new System.Drawing.Size(93, 30);
             this.txb_pbzdz.TabIndex = 135;
             this.txb_pbzdz.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_pbzdz.TextChanged += new System.EventHandler(this.txb_pbzdz_TextChanged);
@@ -680,9 +730,10 @@ namespace 便携式气体检测仪通用配置工具
             // txb_pbzxz
             // 
             this.txb_pbzxz.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_pbzxz.Location = new System.Drawing.Point(169, 34);
+            this.txb_pbzxz.Location = new System.Drawing.Point(141, 28);
+            this.txb_pbzxz.Margin = new System.Windows.Forms.Padding(2);
             this.txb_pbzxz.Name = "txb_pbzxz";
-            this.txb_pbzxz.Size = new System.Drawing.Size(111, 35);
+            this.txb_pbzxz.Size = new System.Drawing.Size(93, 30);
             this.txb_pbzxz.TabIndex = 134;
             this.txb_pbzxz.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_pbzxz.TextChanged += new System.EventHandler(this.txb_pbzxz_TextChanged);
@@ -691,18 +742,20 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label14.Location = new System.Drawing.Point(6, 37);
+            this.label14.Location = new System.Drawing.Point(5, 31);
+            this.label14.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(178, 24);
+            this.label14.Size = new System.Drawing.Size(149, 20);
             this.label14.TabIndex = 126;
             this.label14.Text = "屏蔽值最小值：";
             // 
             // txb_pbxsz
             // 
             this.txb_pbxsz.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_pbxsz.Location = new System.Drawing.Point(433, 34);
+            this.txb_pbxsz.Location = new System.Drawing.Point(361, 28);
+            this.txb_pbxsz.Margin = new System.Windows.Forms.Padding(2);
             this.txb_pbxsz.Name = "txb_pbxsz";
-            this.txb_pbxsz.Size = new System.Drawing.Size(106, 35);
+            this.txb_pbxsz.Size = new System.Drawing.Size(89, 30);
             this.txb_pbxsz.TabIndex = 136;
             this.txb_pbxsz.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_pbxsz.TextChanged += new System.EventHandler(this.txb_pbxsz_TextChanged);
@@ -711,9 +764,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label15.AutoSize = true;
             this.label15.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label15.Location = new System.Drawing.Point(6, 78);
+            this.label15.Location = new System.Drawing.Point(5, 65);
+            this.label15.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(178, 24);
+            this.label15.Size = new System.Drawing.Size(149, 20);
             this.label15.TabIndex = 127;
             this.label15.Text = "屏蔽值最大值：";
             this.label15.Click += new System.EventHandler(this.label15_Click);
@@ -722,18 +776,20 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label16.AutoSize = true;
             this.label16.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label16.Location = new System.Drawing.Point(290, 37);
+            this.label16.Location = new System.Drawing.Point(242, 31);
+            this.label16.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(154, 24);
+            this.label16.Size = new System.Drawing.Size(129, 20);
             this.label16.TabIndex = 128;
             this.label16.Text = "屏蔽显示值：";
             // 
             // btn_drcgq
             // 
             this.btn_drcgq.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_drcgq.Location = new System.Drawing.Point(295, 567);
+            this.btn_drcgq.Location = new System.Drawing.Point(246, 472);
+            this.btn_drcgq.Margin = new System.Windows.Forms.Padding(2);
             this.btn_drcgq.Name = "btn_drcgq";
-            this.btn_drcgq.Size = new System.Drawing.Size(255, 45);
+            this.btn_drcgq.Size = new System.Drawing.Size(212, 38);
             this.btn_drcgq.TabIndex = 116;
             this.btn_drcgq.Text = "导入传感器";
             this.btn_drcgq.UseVisualStyleBackColor = true;
@@ -742,9 +798,10 @@ namespace 便携式气体检测仪通用配置工具
             // btn_bccgq
             // 
             this.btn_bccgq.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_bccgq.Location = new System.Drawing.Point(7, 567);
+            this.btn_bccgq.Location = new System.Drawing.Point(6, 472);
+            this.btn_bccgq.Margin = new System.Windows.Forms.Padding(2);
             this.btn_bccgq.Name = "btn_bccgq";
-            this.btn_bccgq.Size = new System.Drawing.Size(255, 45);
+            this.btn_bccgq.Size = new System.Drawing.Size(212, 38);
             this.btn_bccgq.TabIndex = 115;
             this.btn_bccgq.Text = "保存传感器";
             this.btn_bccgq.UseVisualStyleBackColor = true;
@@ -758,9 +815,11 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox11.Controls.Add(this.label11);
             this.groupBox11.Controls.Add(this.label12);
             this.groupBox11.Controls.Add(this.label9);
-            this.groupBox11.Location = new System.Drawing.Point(7, 310);
+            this.groupBox11.Location = new System.Drawing.Point(6, 258);
+            this.groupBox11.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox11.Name = "groupBox11";
-            this.groupBox11.Size = new System.Drawing.Size(546, 111);
+            this.groupBox11.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox11.Size = new System.Drawing.Size(455, 92);
             this.groupBox11.TabIndex = 140;
             this.groupBox11.TabStop = false;
             this.groupBox11.Text = "报警设置";
@@ -768,9 +827,10 @@ namespace 便携式气体检测仪通用配置工具
             // txb_gbjz
             // 
             this.txb_gbjz.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_gbjz.Location = new System.Drawing.Point(126, 66);
+            this.txb_gbjz.Location = new System.Drawing.Point(105, 55);
+            this.txb_gbjz.Margin = new System.Windows.Forms.Padding(2);
             this.txb_gbjz.Name = "txb_gbjz";
-            this.txb_gbjz.Size = new System.Drawing.Size(129, 35);
+            this.txb_gbjz.Size = new System.Drawing.Size(108, 30);
             this.txb_gbjz.TabIndex = 133;
             this.txb_gbjz.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_gbjz.TextChanged += new System.EventHandler(this.txb_gbjz_TextChanged);
@@ -778,9 +838,10 @@ namespace 便携式气体检测仪通用配置工具
             // txb_dbjz
             // 
             this.txb_dbjz.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_dbjz.Location = new System.Drawing.Point(126, 25);
+            this.txb_dbjz.Location = new System.Drawing.Point(105, 21);
+            this.txb_dbjz.Margin = new System.Windows.Forms.Padding(2);
             this.txb_dbjz.Name = "txb_dbjz";
-            this.txb_dbjz.Size = new System.Drawing.Size(129, 35);
+            this.txb_dbjz.Size = new System.Drawing.Size(108, 30);
             this.txb_dbjz.TabIndex = 132;
             this.txb_dbjz.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_dbjz.TextChanged += new System.EventHandler(this.txb_dbjz_TextChanged);
@@ -793,9 +854,10 @@ namespace 便携式气体检测仪通用配置工具
             "递增报警",
             "递减报警",
             "两端报警"});
-            this.cmb_bjfs.Location = new System.Drawing.Point(399, 28);
+            this.cmb_bjfs.Location = new System.Drawing.Point(332, 23);
+            this.cmb_bjfs.Margin = new System.Windows.Forms.Padding(2);
             this.cmb_bjfs.Name = "cmb_bjfs";
-            this.cmb_bjfs.Size = new System.Drawing.Size(138, 32);
+            this.cmb_bjfs.Size = new System.Drawing.Size(116, 28);
             this.cmb_bjfs.TabIndex = 146;
             this.cmb_bjfs.SelectedIndexChanged += new System.EventHandler(this.cmb_bjfs_SelectedIndexChanged);
             // 
@@ -803,9 +865,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label11.Location = new System.Drawing.Point(6, 31);
+            this.label11.Location = new System.Drawing.Point(5, 26);
+            this.label11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(130, 24);
+            this.label11.Size = new System.Drawing.Size(109, 20);
             this.label11.TabIndex = 120;
             this.label11.Text = "低报警值：";
             // 
@@ -813,9 +876,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label12.Location = new System.Drawing.Point(6, 73);
+            this.label12.Location = new System.Drawing.Point(5, 61);
+            this.label12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(130, 24);
+            this.label12.Size = new System.Drawing.Size(109, 20);
             this.label12.TabIndex = 121;
             this.label12.Text = "高报警值：";
             // 
@@ -823,9 +887,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label9.Location = new System.Drawing.Point(284, 31);
+            this.label9.Location = new System.Drawing.Point(237, 26);
+            this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(130, 24);
+            this.label9.Size = new System.Drawing.Size(109, 20);
             this.label9.TabIndex = 119;
             this.label9.Text = "报警方式：";
             // 
@@ -835,9 +900,11 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox10.Controls.Add(this.txb_sldnd);
             this.groupBox10.Controls.Add(this.label6);
             this.groupBox10.Controls.Add(this.label8);
-            this.groupBox10.Location = new System.Drawing.Point(7, 209);
+            this.groupBox10.Location = new System.Drawing.Point(6, 174);
+            this.groupBox10.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox10.Name = "groupBox10";
-            this.groupBox10.Size = new System.Drawing.Size(543, 76);
+            this.groupBox10.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox10.Size = new System.Drawing.Size(452, 63);
             this.groupBox10.TabIndex = 139;
             this.groupBox10.TabStop = false;
             this.groupBox10.Text = "标准气浓度";
@@ -845,9 +912,10 @@ namespace 便携式气体检测仪通用配置工具
             // txb_jznd
             // 
             this.txb_jznd.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_jznd.Location = new System.Drawing.Point(399, 33);
+            this.txb_jznd.Location = new System.Drawing.Point(332, 28);
+            this.txb_jznd.Margin = new System.Windows.Forms.Padding(2);
             this.txb_jznd.Name = "txb_jznd";
-            this.txb_jznd.Size = new System.Drawing.Size(138, 35);
+            this.txb_jznd.Size = new System.Drawing.Size(116, 30);
             this.txb_jznd.TabIndex = 130;
             this.txb_jznd.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_jznd.TextChanged += new System.EventHandler(this.txb_jznd_TextChanged);
@@ -855,9 +923,10 @@ namespace 便携式气体检测仪通用配置工具
             // txb_sldnd
             // 
             this.txb_sldnd.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_sldnd.Location = new System.Drawing.Point(126, 33);
+            this.txb_sldnd.Location = new System.Drawing.Point(105, 28);
+            this.txb_sldnd.Margin = new System.Windows.Forms.Padding(2);
             this.txb_sldnd.Name = "txb_sldnd";
-            this.txb_sldnd.Size = new System.Drawing.Size(129, 35);
+            this.txb_sldnd.Size = new System.Drawing.Size(108, 30);
             this.txb_sldnd.TabIndex = 129;
             this.txb_sldnd.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_sldnd.TextChanged += new System.EventHandler(this.txb_sldnd_TextChanged);
@@ -866,9 +935,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label6.Location = new System.Drawing.Point(6, 36);
+            this.label6.Location = new System.Drawing.Point(5, 30);
+            this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(130, 24);
+            this.label6.Size = new System.Drawing.Size(109, 20);
             this.label6.TabIndex = 117;
             this.label6.Text = "零点浓度：";
             // 
@@ -876,9 +946,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label8.Location = new System.Drawing.Point(284, 36);
+            this.label8.Location = new System.Drawing.Point(237, 30);
+            this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(130, 24);
+            this.label8.Size = new System.Drawing.Size(109, 20);
             this.label8.TabIndex = 118;
             this.label8.Text = "校准浓度：";
             // 
@@ -896,9 +967,11 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox9.Controls.Add(this.label4);
             this.groupBox9.Controls.Add(this.label1);
             this.groupBox9.Controls.Add(this.label3);
-            this.groupBox9.Location = new System.Drawing.Point(7, 34);
+            this.groupBox9.Location = new System.Drawing.Point(6, 28);
+            this.groupBox9.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox9.Name = "groupBox9";
-            this.groupBox9.Size = new System.Drawing.Size(543, 153);
+            this.groupBox9.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox9.Size = new System.Drawing.Size(452, 128);
             this.groupBox9.TabIndex = 138;
             this.groupBox9.TabStop = false;
             this.groupBox9.Text = "传感器属性";
@@ -910,18 +983,20 @@ namespace 便携式气体检测仪通用配置工具
             this.cmb_cjlx.FormattingEnabled = true;
             this.cmb_cjlx.Items.AddRange(new object[] {
             "AD采集"});
-            this.cmb_cjlx.Location = new System.Drawing.Point(399, 73);
+            this.cmb_cjlx.Location = new System.Drawing.Point(332, 61);
+            this.cmb_cjlx.Margin = new System.Windows.Forms.Padding(2);
             this.cmb_cjlx.Name = "cmb_cjlx";
-            this.cmb_cjlx.Size = new System.Drawing.Size(138, 32);
+            this.cmb_cjlx.Size = new System.Drawing.Size(116, 28);
             this.cmb_cjlx.TabIndex = 146;
             this.cmb_cjlx.SelectedIndexChanged += new System.EventHandler(this.cmb_cjlx_SelectedIndexChanged);
             // 
             // txb_fzs
             // 
             this.txb_fzs.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_fzs.Location = new System.Drawing.Point(145, 28);
+            this.txb_fzs.Location = new System.Drawing.Point(121, 23);
+            this.txb_fzs.Margin = new System.Windows.Forms.Padding(2);
             this.txb_fzs.Name = "txb_fzs";
-            this.txb_fzs.Size = new System.Drawing.Size(110, 35);
+            this.txb_fzs.Size = new System.Drawing.Size(92, 30);
             this.txb_fzs.TabIndex = 145;
             this.txb_fzs.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_fzs.TextChanged += new System.EventHandler(this.txb_fzs_TextChanged);
@@ -929,9 +1004,10 @@ namespace 便携式气体检测仪通用配置工具
             // txb_zwmc
             // 
             this.txb_zwmc.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_zwmc.Location = new System.Drawing.Point(399, 28);
+            this.txb_zwmc.Location = new System.Drawing.Point(332, 23);
+            this.txb_zwmc.Margin = new System.Windows.Forms.Padding(2);
             this.txb_zwmc.Name = "txb_zwmc";
-            this.txb_zwmc.Size = new System.Drawing.Size(138, 35);
+            this.txb_zwmc.Size = new System.Drawing.Size(116, 30);
             this.txb_zwmc.TabIndex = 144;
             this.txb_zwmc.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_zwmc.TextChanged += new System.EventHandler(this.txb_zwmc_TextChanged);
@@ -940,9 +1016,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label7.Location = new System.Drawing.Point(284, 31);
+            this.label7.Location = new System.Drawing.Point(237, 26);
+            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(130, 24);
+            this.label7.Size = new System.Drawing.Size(109, 20);
             this.label7.TabIndex = 143;
             this.label7.Text = "中文名称：";
             this.label7.Click += new System.EventHandler(this.label7_Click);
@@ -950,9 +1027,10 @@ namespace 便携式气体检测仪通用配置工具
             // txb_cgqlc
             // 
             this.txb_cgqlc.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_cgqlc.Location = new System.Drawing.Point(145, 113);
+            this.txb_cgqlc.Location = new System.Drawing.Point(121, 94);
+            this.txb_cgqlc.Margin = new System.Windows.Forms.Padding(2);
             this.txb_cgqlc.Name = "txb_cgqlc";
-            this.txb_cgqlc.Size = new System.Drawing.Size(110, 35);
+            this.txb_cgqlc.Size = new System.Drawing.Size(92, 30);
             this.txb_cgqlc.TabIndex = 142;
             this.txb_cgqlc.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_cgqlc.TextChanged += new System.EventHandler(this.txb_cgqlc_TextChanged);
@@ -961,9 +1039,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label5.Location = new System.Drawing.Point(6, 116);
+            this.label5.Location = new System.Drawing.Point(5, 97);
+            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(154, 24);
+            this.label5.Size = new System.Drawing.Size(129, 20);
             this.label5.TabIndex = 141;
             this.label5.Text = "传感器量程：";
             // 
@@ -975,18 +1054,20 @@ namespace 便携式气体检测仪通用配置工具
             "整数",
             "一位小数",
             "两位小数"});
-            this.cmb_sacc.Location = new System.Drawing.Point(399, 111);
+            this.cmb_sacc.Location = new System.Drawing.Point(332, 92);
+            this.cmb_sacc.Margin = new System.Windows.Forms.Padding(2);
             this.cmb_sacc.Name = "cmb_sacc";
-            this.cmb_sacc.Size = new System.Drawing.Size(138, 32);
+            this.cmb_sacc.Size = new System.Drawing.Size(116, 28);
             this.cmb_sacc.TabIndex = 125;
             this.cmb_sacc.SelectedIndexChanged += new System.EventHandler(this.cmb_sacc_SelectedIndexChanged);
             // 
             // txb_cgqdw
             // 
             this.txb_cgqdw.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.txb_cgqdw.Location = new System.Drawing.Point(145, 70);
+            this.txb_cgqdw.Location = new System.Drawing.Point(121, 58);
+            this.txb_cgqdw.Margin = new System.Windows.Forms.Padding(2);
             this.txb_cgqdw.Name = "txb_cgqdw";
-            this.txb_cgqdw.Size = new System.Drawing.Size(110, 35);
+            this.txb_cgqdw.Size = new System.Drawing.Size(92, 30);
             this.txb_cgqdw.TabIndex = 138;
             this.txb_cgqdw.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txb_cgqdw.TextChanged += new System.EventHandler(this.txb_cgqdw_TextChanged);
@@ -995,9 +1076,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label2.Location = new System.Drawing.Point(6, 31);
+            this.label2.Location = new System.Drawing.Point(5, 26);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(106, 24);
+            this.label2.Size = new System.Drawing.Size(89, 20);
             this.label2.TabIndex = 138;
             this.label2.Text = "分子式：";
             // 
@@ -1005,9 +1087,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label4.Location = new System.Drawing.Point(284, 76);
+            this.label4.Location = new System.Drawing.Point(237, 63);
+            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(130, 24);
+            this.label4.Size = new System.Drawing.Size(109, 20);
             this.label4.TabIndex = 140;
             this.label4.Text = "采集类型：";
             // 
@@ -1015,9 +1098,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label1.Location = new System.Drawing.Point(6, 76);
+            this.label1.Location = new System.Drawing.Point(5, 63);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(154, 24);
+            this.label1.Size = new System.Drawing.Size(129, 20);
             this.label1.TabIndex = 115;
             this.label1.Text = "传感器单位：";
             // 
@@ -1025,24 +1109,26 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.label3.Location = new System.Drawing.Point(284, 116);
+            this.label3.Location = new System.Drawing.Point(237, 97);
+            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(130, 24);
+            this.label3.Size = new System.Drawing.Size(109, 20);
             this.label3.TabIndex = 116;
             this.label3.Text = "显示精度：";
             // 
             // cmb_sbxh
             // 
             this.cmb_sbxh.FormattingEnabled = true;
-            this.cmb_sbxh.Location = new System.Drawing.Point(142, 29);
+            this.cmb_sbxh.Location = new System.Drawing.Point(118, 24);
+            this.cmb_sbxh.Margin = new System.Windows.Forms.Padding(2);
             this.cmb_sbxh.Name = "cmb_sbxh";
-            this.cmb_sbxh.Size = new System.Drawing.Size(397, 32);
+            this.cmb_sbxh.Size = new System.Drawing.Size(332, 28);
             this.cmb_sbxh.TabIndex = 72;
             this.cmb_sbxh.SelectedIndexChanged += new System.EventHandler(this.cmb_sbxh_SelectedIndexChanged);
             // 
             // groupBox3
             // 
-            this.groupBox3.BackColor = System.Drawing.Color.Linen;
+            this.groupBox3.BackColor = System.Drawing.Color.White;
             this.groupBox3.Controls.Add(this.txb_sbid);
             this.groupBox3.Controls.Add(this.lbl_chsj);
             this.groupBox3.Controls.Add(this.lbl_ccdz);
@@ -1057,128 +1143,143 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox3.Controls.Add(this.lbl_bbh);
             this.groupBox3.Controls.Add(this.lbl_sbxh);
             this.groupBox3.Controls.Add(this.lbl_yxsj);
-            this.groupBox3.Location = new System.Drawing.Point(6, 31);
+            this.groupBox3.Location = new System.Drawing.Point(5, 26);
+            this.groupBox3.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(555, 277);
+            this.groupBox3.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox3.Size = new System.Drawing.Size(462, 231);
             this.groupBox3.TabIndex = 34;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "原机设备信息";
             // 
             // txb_sbid
             // 
-            this.txb_sbid.BackColor = System.Drawing.Color.Linen;
+            this.txb_sbid.BackColor = System.Drawing.Color.White;
             this.txb_sbid.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txb_sbid.Location = new System.Drawing.Point(27, 66);
+            this.txb_sbid.Location = new System.Drawing.Point(19, 54);
+            this.txb_sbid.Margin = new System.Windows.Forms.Padding(2);
             this.txb_sbid.Name = "txb_sbid";
-            this.txb_sbid.Size = new System.Drawing.Size(256, 28);
+            this.txb_sbid.Size = new System.Drawing.Size(213, 23);
             this.txb_sbid.TabIndex = 40;
             this.txb_sbid.Text = "设备ID:";
             // 
             // lbl_chsj
             // 
             this.lbl_chsj.AutoSize = true;
-            this.lbl_chsj.Location = new System.Drawing.Point(23, 31);
+            this.lbl_chsj.Location = new System.Drawing.Point(19, 26);
+            this.lbl_chsj.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_chsj.Name = "lbl_chsj";
-            this.lbl_chsj.Size = new System.Drawing.Size(130, 24);
+            this.lbl_chsj.Size = new System.Drawing.Size(109, 20);
             this.lbl_chsj.TabIndex = 39;
             this.lbl_chsj.Text = "出货时间：";
             // 
             // lbl_ccdz
             // 
             this.lbl_ccdz.AutoSize = true;
-            this.lbl_ccdz.Location = new System.Drawing.Point(299, 206);
+            this.lbl_ccdz.Location = new System.Drawing.Point(249, 171);
+            this.lbl_ccdz.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_ccdz.Name = "lbl_ccdz";
-            this.lbl_ccdz.Size = new System.Drawing.Size(130, 24);
+            this.lbl_ccdz.Size = new System.Drawing.Size(109, 20);
             this.lbl_ccdz.TabIndex = 38;
             this.lbl_ccdz.Text = "存储地址：";
             // 
             // lbl_bjzt
             // 
             this.lbl_bjzt.AutoSize = true;
-            this.lbl_bjzt.Location = new System.Drawing.Point(299, 241);
+            this.lbl_bjzt.Location = new System.Drawing.Point(249, 200);
+            this.lbl_bjzt.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_bjzt.Name = "lbl_bjzt";
-            this.lbl_bjzt.Size = new System.Drawing.Size(130, 24);
+            this.lbl_bjzt.Size = new System.Drawing.Size(109, 20);
             this.lbl_bjzt.TabIndex = 37;
             this.lbl_bjzt.Text = "报警状态：";
             // 
             // lbl_ccfs
             // 
             this.lbl_ccfs.AutoSize = true;
-            this.lbl_ccfs.Location = new System.Drawing.Point(299, 136);
+            this.lbl_ccfs.Location = new System.Drawing.Point(249, 113);
+            this.lbl_ccfs.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_ccfs.Name = "lbl_ccfs";
-            this.lbl_ccfs.Size = new System.Drawing.Size(130, 24);
+            this.lbl_ccfs.Size = new System.Drawing.Size(109, 20);
             this.lbl_ccfs.TabIndex = 36;
             this.lbl_ccfs.Text = "存储方式：";
             // 
             // lbl_btl
             // 
             this.lbl_btl.AutoSize = true;
-            this.lbl_btl.Location = new System.Drawing.Point(299, 66);
+            this.lbl_btl.Location = new System.Drawing.Point(249, 55);
+            this.lbl_btl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_btl.Name = "lbl_btl";
-            this.lbl_btl.Size = new System.Drawing.Size(106, 24);
+            this.lbl_btl.Size = new System.Drawing.Size(89, 20);
             this.lbl_btl.TabIndex = 35;
             this.lbl_btl.Text = "波特率：";
             // 
             // lbl_ccts
             // 
             this.lbl_ccts.AutoSize = true;
-            this.lbl_ccts.Location = new System.Drawing.Point(299, 171);
+            this.lbl_ccts.Location = new System.Drawing.Point(249, 142);
+            this.lbl_ccts.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_ccts.Name = "lbl_ccts";
-            this.lbl_ccts.Size = new System.Drawing.Size(130, 24);
+            this.lbl_ccts.Size = new System.Drawing.Size(109, 20);
             this.lbl_ccts.TabIndex = 34;
             this.lbl_ccts.Text = "存储条数：";
             // 
             // lbl_txid
             // 
             this.lbl_txid.AutoSize = true;
-            this.lbl_txid.Location = new System.Drawing.Point(403, 31);
+            this.lbl_txid.Location = new System.Drawing.Point(249, 26);
+            this.lbl_txid.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_txid.Name = "lbl_txid";
-            this.lbl_txid.Size = new System.Drawing.Size(106, 24);
+            this.lbl_txid.Size = new System.Drawing.Size(89, 20);
             this.lbl_txid.TabIndex = 33;
             this.lbl_txid.Text = "通讯ID：";
             // 
             // lbl_ccsj
             // 
             this.lbl_ccsj.AutoSize = true;
-            this.lbl_ccsj.Location = new System.Drawing.Point(23, 171);
+            this.lbl_ccsj.Location = new System.Drawing.Point(19, 141);
+            this.lbl_ccsj.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_ccsj.Name = "lbl_ccsj";
-            this.lbl_ccsj.Size = new System.Drawing.Size(130, 24);
+            this.lbl_ccsj.Size = new System.Drawing.Size(109, 20);
             this.lbl_ccsj.TabIndex = 32;
             this.lbl_ccsj.Text = "存储时间：";
             // 
             // lbl_xpsj
             // 
             this.lbl_xpsj.AutoSize = true;
-            this.lbl_xpsj.Location = new System.Drawing.Point(23, 241);
+            this.lbl_xpsj.Location = new System.Drawing.Point(19, 197);
+            this.lbl_xpsj.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_xpsj.Name = "lbl_xpsj";
-            this.lbl_xpsj.Size = new System.Drawing.Size(130, 24);
+            this.lbl_xpsj.Size = new System.Drawing.Size(109, 20);
             this.lbl_xpsj.TabIndex = 31;
             this.lbl_xpsj.Text = "息屏时间：";
             // 
             // lbl_kjys
             // 
             this.lbl_kjys.AutoSize = true;
-            this.lbl_kjys.Location = new System.Drawing.Point(23, 136);
+            this.lbl_kjys.Location = new System.Drawing.Point(19, 113);
+            this.lbl_kjys.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_kjys.Name = "lbl_kjys";
-            this.lbl_kjys.Size = new System.Drawing.Size(130, 24);
+            this.lbl_kjys.Size = new System.Drawing.Size(109, 20);
             this.lbl_kjys.TabIndex = 30;
             this.lbl_kjys.Text = "开机延时：";
             // 
             // lbl_bbh
             // 
             this.lbl_bbh.AutoSize = true;
-            this.lbl_bbh.Location = new System.Drawing.Point(299, 101);
+            this.lbl_bbh.Location = new System.Drawing.Point(249, 84);
+            this.lbl_bbh.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_bbh.Name = "lbl_bbh";
-            this.lbl_bbh.Size = new System.Drawing.Size(106, 24);
+            this.lbl_bbh.Size = new System.Drawing.Size(89, 20);
             this.lbl_bbh.TabIndex = 29;
             this.lbl_bbh.Text = "版本号：";
             // 
             // lbl_sbxh
             // 
             this.lbl_sbxh.AutoSize = true;
-            this.lbl_sbxh.Location = new System.Drawing.Point(23, 101);
+            this.lbl_sbxh.Location = new System.Drawing.Point(19, 85);
+            this.lbl_sbxh.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_sbxh.Name = "lbl_sbxh";
-            this.lbl_sbxh.Size = new System.Drawing.Size(130, 24);
+            this.lbl_sbxh.Size = new System.Drawing.Size(109, 20);
             this.lbl_sbxh.TabIndex = 28;
             this.lbl_sbxh.Text = "设备型号：";
             // 
@@ -1194,9 +1295,11 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox5.Controls.Add(this.groupBox3);
             this.groupBox5.Enabled = false;
             this.groupBox5.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.groupBox5.Location = new System.Drawing.Point(1324, 1);
+            this.groupBox5.Location = new System.Drawing.Point(1103, 1);
+            this.groupBox5.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox5.Name = "groupBox5";
-            this.groupBox5.Size = new System.Drawing.Size(566, 936);
+            this.groupBox5.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox5.Size = new System.Drawing.Size(472, 780);
             this.groupBox5.TabIndex = 52;
             this.groupBox5.TabStop = false;
             this.groupBox5.Text = "原机信息";
@@ -1206,9 +1309,11 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.groupBox6.Controls.Add(this.btn_ref);
             this.groupBox6.Controls.Add(this.checkedListBox2);
-            this.groupBox6.Location = new System.Drawing.Point(6, 314);
+            this.groupBox6.Location = new System.Drawing.Point(5, 262);
+            this.groupBox6.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox6.Name = "groupBox6";
-            this.groupBox6.Size = new System.Drawing.Size(555, 336);
+            this.groupBox6.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox6.Size = new System.Drawing.Size(462, 280);
             this.groupBox6.TabIndex = 147;
             this.groupBox6.TabStop = false;
             this.groupBox6.Text = "原机传感器";
@@ -1216,9 +1321,10 @@ namespace 便携式气体检测仪通用配置工具
             // btn_ref
             // 
             this.btn_ref.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_ref.Location = new System.Drawing.Point(6, 285);
+            this.btn_ref.Location = new System.Drawing.Point(5, 238);
+            this.btn_ref.Margin = new System.Windows.Forms.Padding(2);
             this.btn_ref.Name = "btn_ref";
-            this.btn_ref.Size = new System.Drawing.Size(544, 45);
+            this.btn_ref.Size = new System.Drawing.Size(453, 38);
             this.btn_ref.TabIndex = 147;
             this.btn_ref.Text = "刷新设备";
             this.btn_ref.UseVisualStyleBackColor = true;
@@ -1226,12 +1332,13 @@ namespace 便携式气体检测仪通用配置工具
             // 
             // checkedListBox2
             // 
-            this.checkedListBox2.BackColor = System.Drawing.SystemColors.Info;
+            this.checkedListBox2.BackColor = System.Drawing.Color.White;
             this.checkedListBox2.Font = new System.Drawing.Font("宋体", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.checkedListBox2.FormattingEnabled = true;
-            this.checkedListBox2.Location = new System.Drawing.Point(6, 27);
+            this.checkedListBox2.Location = new System.Drawing.Point(5, 22);
+            this.checkedListBox2.Margin = new System.Windows.Forms.Padding(2);
             this.checkedListBox2.Name = "checkedListBox2";
-            this.checkedListBox2.Size = new System.Drawing.Size(544, 256);
+            this.checkedListBox2.Size = new System.Drawing.Size(454, 207);
             this.checkedListBox2.TabIndex = 2;
             this.checkedListBox2.MouseClick += new System.Windows.Forms.MouseEventHandler(this.checkedListBox2_MouseClick);
             this.checkedListBox2.SelectedIndexChanged += new System.EventHandler(this.checkedListBox2_SelectedIndexChanged);
@@ -1244,9 +1351,11 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox8.Controls.Add(this.lbl_jznd);
             this.groupBox8.Controls.Add(this.lbl_ldnd);
             this.groupBox8.Controls.Add(this.lbl_cgqssz);
-            this.groupBox8.Location = new System.Drawing.Point(6, 650);
+            this.groupBox8.Location = new System.Drawing.Point(5, 542);
+            this.groupBox8.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox8.Name = "groupBox8";
-            this.groupBox8.Size = new System.Drawing.Size(552, 280);
+            this.groupBox8.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox8.Size = new System.Drawing.Size(460, 233);
             this.groupBox8.TabIndex = 112;
             this.groupBox8.TabStop = false;
             this.groupBox8.Text = "原机传感器信息";
@@ -1255,9 +1364,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.lbl_pbz.AutoSize = true;
             this.lbl_pbz.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.lbl_pbz.Location = new System.Drawing.Point(20, 231);
+            this.lbl_pbz.Location = new System.Drawing.Point(17, 192);
+            this.lbl_pbz.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_pbz.Name = "lbl_pbz";
-            this.lbl_pbz.Size = new System.Drawing.Size(430, 24);
+            this.lbl_pbz.Size = new System.Drawing.Size(359, 20);
             this.lbl_pbz.TabIndex = 85;
             this.lbl_pbz.Text = "屏蔽值：-5 ppm 到 +5 ppm 显示 0 ppm";
             // 
@@ -1265,9 +1375,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.lbl_cgqxx.AutoSize = true;
             this.lbl_cgqxx.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.lbl_cgqxx.Location = new System.Drawing.Point(14, 74);
+            this.lbl_cgqxx.Location = new System.Drawing.Point(12, 62);
+            this.lbl_cgqxx.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_cgqxx.Name = "lbl_cgqxx";
-            this.lbl_cgqxx.Size = new System.Drawing.Size(454, 24);
+            this.lbl_cgqxx.Size = new System.Drawing.Size(379, 20);
             this.lbl_cgqxx.TabIndex = 84;
             this.lbl_cgqxx.Text = "传感器量程：1000 ppm  显示精度：1 ppm";
             // 
@@ -1275,9 +1386,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.lbl_bjz.AutoSize = true;
             this.lbl_bjz.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.lbl_bjz.Location = new System.Drawing.Point(20, 187);
+            this.lbl_bjz.Location = new System.Drawing.Point(17, 156);
+            this.lbl_bjz.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_bjz.Name = "lbl_bjz";
-            this.lbl_bjz.Size = new System.Drawing.Size(454, 24);
+            this.lbl_bjz.Size = new System.Drawing.Size(379, 20);
             this.lbl_bjz.TabIndex = 82;
             this.lbl_bjz.Text = "高报警值：1000 ppm 低报警值：1000 ppm";
             // 
@@ -1285,9 +1397,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.lbl_jznd.AutoSize = true;
             this.lbl_jznd.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.lbl_jznd.Location = new System.Drawing.Point(20, 149);
+            this.lbl_jznd.Location = new System.Drawing.Point(17, 124);
+            this.lbl_jznd.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_jznd.Name = "lbl_jznd";
-            this.lbl_jznd.Size = new System.Drawing.Size(430, 24);
+            this.lbl_jznd.Size = new System.Drawing.Size(359, 20);
             this.lbl_jznd.TabIndex = 81;
             this.lbl_jznd.Text = "校准浓度：500 ppm    校准AD值：1000";
             // 
@@ -1295,9 +1408,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.lbl_ldnd.AutoSize = true;
             this.lbl_ldnd.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.lbl_ldnd.Location = new System.Drawing.Point(20, 112);
+            this.lbl_ldnd.Location = new System.Drawing.Point(17, 93);
+            this.lbl_ldnd.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_ldnd.Name = "lbl_ldnd";
-            this.lbl_ldnd.Size = new System.Drawing.Size(406, 24);
+            this.lbl_ldnd.Size = new System.Drawing.Size(339, 20);
             this.lbl_ldnd.TabIndex = 80;
             this.lbl_ldnd.Text = "零点浓度：0 ppm    零点AD值：1000";
             // 
@@ -1305,9 +1419,10 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.lbl_cgqssz.AutoSize = true;
             this.lbl_cgqssz.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.lbl_cgqssz.Location = new System.Drawing.Point(20, 35);
+            this.lbl_cgqssz.Location = new System.Drawing.Point(17, 29);
+            this.lbl_cgqssz.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl_cgqssz.Name = "lbl_cgqssz";
-            this.lbl_cgqssz.Size = new System.Drawing.Size(406, 24);
+            this.lbl_cgqssz.Size = new System.Drawing.Size(339, 20);
             this.lbl_cgqssz.TabIndex = 79;
             this.lbl_cgqssz.Text = "一氧化碳(CO)：100 ppm  AD值：1000";
             // 
@@ -1318,13 +1433,14 @@ namespace 便携式气体检测仪通用配置工具
             // 
             // mainMenu
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(144F, 144F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.BackColor = System.Drawing.Color.Linen;
-            this.ClientSize = new System.Drawing.Size(1902, 947);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.ClientSize = new System.Drawing.Size(1585, 789);
             this.Controls.Add(this.groupBox5);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "mainMenu";
             this.Text = "便携式气体检测仪配置软件";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.mainMenu_FormClosing);
