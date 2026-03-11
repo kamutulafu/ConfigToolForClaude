@@ -629,6 +629,7 @@ namespace 便携式气体检测仪通用配置工具
             lsb_opinfo.Items.Add( dat + " (" + count.ToString() + ")");
             lsb_opinfo.TopIndex = lsb_opinfo.Items.Count - 1;
         }
+        //连接设备
         private void button1_Click(object sender, EventArgs e)
         {
             txb_sbid.Text = "设备ID：";
@@ -659,7 +660,7 @@ namespace 便携式气体检测仪通用配置工具
 
                     readMutiReg(0x1000, StructToBytes(deviceInfo).Length);
 
-                   // setDeviceTime();
+                    // setDeviceTime();
                     // Thread.Sleep(300);
                     checkedListBox2.Items.Clear();
                     btn_com_conect.Enabled = false;
@@ -684,8 +685,8 @@ namespace 便携式气体检测仪通用配置工具
         void updateSensorUI(Node sen)
         {
             string buf = "";
-          //  lbl_dcdl.Text = "电池电量："+ sensor[0].data.sensorCurentConcentration.ToString("F0") + " %";
-         //   lbl_dcad.Text = "实时AD值：" + sensor[0].data.sensorCurentADVal.ToString("F0");
+            //  lbl_dcdl.Text = "电池电量："+ sensor[0].data.sensorCurentConcentration.ToString("F0") + " %";
+            //  lbl_dcad.Text = "实时AD值：" + sensor[0].data.sensorCurentADVal.ToString("F0");
             string ssz = "";
             switch (sen.data.acc)
             {
@@ -699,11 +700,8 @@ namespace 便携式气体检测仪通用配置工具
                     ssz = sen.data.sensorCurentConcentration.ToString("f2");
                     break;
             }    
-            lbl_cgqssz.Text = Encoding.Default.GetString(StructToBytes(sen.data.sensor_Name)).TrimEnd('\0') + "： "+
-              ssz  +" " +
-                Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  AD值： " + sen.data.sensorCurentADVal.ToString("f0");
-            lbl_cgqxx.Text = "传感器量程：" + sen.data.sensorRange.ToString("f0") +" "+ Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  显示精度： "+ 
-               (sen.data.acc).ToString() + "位小数";
+            lbl_cgqssz.Text = Encoding.Default.GetString(StructToBytes(sen.data.sensor_Name)).TrimEnd('\0') + "： "+ ssz  +" " + Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  AD值： " + sen.data.sensorCurentADVal.ToString("f0");
+            lbl_cgqxx.Text = "传感器量程：" + sen.data.sensorRange.ToString("f0") +" "+ Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  显示精度： " + (sen.data.acc).ToString() + "位小数";
             lbl_ldnd.Text = "零点浓度：" + sen.data.zeroConcentration.ToString() +" " + Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  零点AD：" + sen.data.zeroADVal.ToString();
             lbl_jznd.Text = "校准浓度：" + sen.data.onceConcentration.ToString() + " " + Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  校准AD：" + sen.data.onceADVal.ToString();
 
