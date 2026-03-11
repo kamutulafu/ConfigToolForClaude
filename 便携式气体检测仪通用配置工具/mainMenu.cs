@@ -822,6 +822,7 @@ namespace 便携式气体检测仪通用配置工具
             
                 // deviceInfo.deviceID = (DEVICE_ID)BytesToStuct(buf, typeof(DEVICE_ID));
         }
+
         byte[] read_buf = new byte[1024];//传感器数据缓冲区
         int read_buflen = 0;//接收长度
 
@@ -854,6 +855,7 @@ namespace 便携式气体检测仪通用配置工具
             
         }
 
+        //断开设备
         private void button2_Click_1(object sender, EventArgs e)
         {
             timer_com.Stop();
@@ -1036,7 +1038,7 @@ namespace 便携式气体检测仪通用配置工具
            
             txb_timefac.Text = DateTime.Now.ToString();
         }
-
+        //保存配置
         private void btn_dcsj_Click(object sender, EventArgs e)
         {
             SaveFileDialog dlg = new SaveFileDialog();
@@ -1119,7 +1121,7 @@ namespace 便携式气体检测仪通用配置工具
             cmb_sbxh.SelectedIndex = 0;
         }
 
-        
+        //设备出厂
         private void btn_pzsb_Click(object sender, EventArgs e)
         {
             btn_sbcc.Enabled = false;
@@ -1271,9 +1273,6 @@ namespace 便携式气体检测仪通用配置工具
        //  setDeviceInfo.deviceName = (DEVICE_NAME)BytesToStuct(byteArray, typeof(DEVICE_NAME));
 
             updateSetDeviceInfo();
-           
-            
-            
         }
 
         private void ckb_bh_CheckedChanged(object sender, EventArgs e)
@@ -1398,7 +1397,7 @@ namespace 便携式气体检测仪通用配置工具
                     break;
             }
         }
-
+        //导入配置
         private void btn_scsz_Click(object sender, EventArgs e)
         {
             OpenFileDialog dlg = new OpenFileDialog();
@@ -1449,8 +1448,6 @@ namespace 便携式气体检测仪通用配置工具
                 txb_bzxx.Text = Encoding.Default.GetString(array);
                 fs.Close();
                 //  setDeviceInfo.deviceName = (DEVICE_NAME)BytesToStuct(byteArray, typeof(DEVICE_NAME));
-
-              
 
                 updateInfoText("导入成功！");
             }
@@ -1790,8 +1787,8 @@ namespace 便携式气体检测仪通用配置工具
             }
          }
 
-      
 
+        //保存传感器
         private void button5_Click(object sender, EventArgs e)
         {
             
