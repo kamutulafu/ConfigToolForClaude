@@ -1,0 +1,25 @@
+Bus Hound 6.00 capture on Windows Vista (x64). Complements of www.perisoft.net
+
+设备出厂
+
+  Device - Device ID (followed by the endpoint for USB devices)
+            (18) USB 串行设备 (COM33)
+  Phase  - Phase Type
+            IN    Data in transfer           
+            OUT   Data out transfer          
+  Data   - Hex dump of the data transferred
+  Descr  - Description of the phase
+  Cmd... - Position in the captured data
+
+
+Device  Phase  Data                      Description       Cmd.Phase.Ofs(rep)
+------  -----  ------------------------  ----------------  ------------------
+  18    OUT    01 10 30 00  1a 34 06 8f  ..0..4..                 1.1.0        
+               a7 69 00 00  00 00 45 4d  .i....EM                 1.1.8        
+               2d 32 30 00  00 00 34 2e  -20...4.                 1.1.16       
+               32 2e 30 00  00 00 26 20  2.0...&                  1.1.24       
+               03 15 10 57  0a 00 00 00  ...W....                 1.1.32       
+               00 00 0a 00  00 01 f4 01  ........                 1.1.40       
+               2c 01 00 00  00 00 00 96  ,.......                 1.1.48       
+               00 00 e4 fa               ....                     1.1.56       
+  18    IN     01 10 30 00  1a 34 be c5  ..0..4..                 2.1.0        

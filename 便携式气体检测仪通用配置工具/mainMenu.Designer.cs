@@ -128,6 +128,7 @@ namespace 便携式气体检测仪通用配置工具
             this.btn_ref = new System.Windows.Forms.Button();
             this.checkedListBox2 = new System.Windows.Forms.CheckedListBox();
             this.groupBox8 = new System.Windows.Forms.GroupBox();
+            this.lbl_kb = new System.Windows.Forms.Label();
             this.lbl_pbz = new System.Windows.Forms.Label();
             this.lbl_cgqxx = new System.Windows.Forms.Label();
             this.lbl_bjz = new System.Windows.Forms.Label();
@@ -159,7 +160,7 @@ namespace 便携式气体检测仪通用配置工具
             // btn_com_conect
             // 
             this.btn_com_conect.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_com_conect.Location = new System.Drawing.Point(8, 732);
+            this.btn_com_conect.Location = new System.Drawing.Point(9, 738);
             this.btn_com_conect.Margin = new System.Windows.Forms.Padding(2);
             this.btn_com_conect.Name = "btn_com_conect";
             this.btn_com_conect.Size = new System.Drawing.Size(160, 37);
@@ -180,7 +181,7 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
-            this.groupBox1.Size = new System.Drawing.Size(358, 780);
+            this.groupBox1.Size = new System.Drawing.Size(358, 794);
             this.groupBox1.TabIndex = 4;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "通讯信息";
@@ -225,7 +226,7 @@ namespace 便携式气体检测仪通用配置工具
             // 
             this.btn_com_discon.Enabled = false;
             this.btn_com_discon.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_com_discon.Location = new System.Drawing.Point(194, 732);
+            this.btn_com_discon.Location = new System.Drawing.Point(184, 738);
             this.btn_com_discon.Margin = new System.Windows.Forms.Padding(2);
             this.btn_com_discon.Name = "btn_com_discon";
             this.btn_com_discon.Size = new System.Drawing.Size(158, 37);
@@ -267,7 +268,7 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox2.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Padding = new System.Windows.Forms.Padding(2);
-            this.groupBox2.Size = new System.Drawing.Size(726, 780);
+            this.groupBox2.Size = new System.Drawing.Size(732, 794);
             this.groupBox2.TabIndex = 9;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "配置信息";
@@ -361,7 +362,7 @@ namespace 便携式气体检测仪通用配置工具
             // btn_pzcgq
             // 
             this.btn_pzcgq.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_pzcgq.Location = new System.Drawing.Point(473, 732);
+            this.btn_pzcgq.Location = new System.Drawing.Point(473, 738);
             this.btn_pzcgq.Margin = new System.Windows.Forms.Padding(2);
             this.btn_pzcgq.Name = "btn_pzcgq";
             this.btn_pzcgq.Size = new System.Drawing.Size(248, 38);
@@ -693,7 +694,7 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox7.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox7.Name = "groupBox7";
             this.groupBox7.Padding = new System.Windows.Forms.Padding(2);
-            this.groupBox7.Size = new System.Drawing.Size(463, 515);
+            this.groupBox7.Size = new System.Drawing.Size(463, 524);
             this.groupBox7.TabIndex = 113;
             this.groupBox7.TabStop = false;
             this.groupBox7.Text = "配置传感器";
@@ -786,7 +787,7 @@ namespace 便携式气体检测仪通用配置工具
             // btn_drcgq
             // 
             this.btn_drcgq.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_drcgq.Location = new System.Drawing.Point(246, 472);
+            this.btn_drcgq.Location = new System.Drawing.Point(247, 478);
             this.btn_drcgq.Margin = new System.Windows.Forms.Padding(2);
             this.btn_drcgq.Name = "btn_drcgq";
             this.btn_drcgq.Size = new System.Drawing.Size(212, 38);
@@ -798,7 +799,7 @@ namespace 便携式气体检测仪通用配置工具
             // btn_bccgq
             // 
             this.btn_bccgq.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btn_bccgq.Location = new System.Drawing.Point(6, 472);
+            this.btn_bccgq.Location = new System.Drawing.Point(7, 478);
             this.btn_bccgq.Margin = new System.Windows.Forms.Padding(2);
             this.btn_bccgq.Name = "btn_bccgq";
             this.btn_bccgq.Size = new System.Drawing.Size(212, 38);
@@ -1299,7 +1300,7 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox5.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox5.Name = "groupBox5";
             this.groupBox5.Padding = new System.Windows.Forms.Padding(2);
-            this.groupBox5.Size = new System.Drawing.Size(472, 780);
+            this.groupBox5.Size = new System.Drawing.Size(477, 794);
             this.groupBox5.TabIndex = 52;
             this.groupBox5.TabStop = false;
             this.groupBox5.Text = "原机信息";
@@ -1345,6 +1346,7 @@ namespace 便携式气体检测仪通用配置工具
             // 
             // groupBox8
             // 
+            this.groupBox8.Controls.Add(this.lbl_kb);
             this.groupBox8.Controls.Add(this.lbl_pbz);
             this.groupBox8.Controls.Add(this.lbl_cgqxx);
             this.groupBox8.Controls.Add(this.lbl_bjz);
@@ -1355,10 +1357,21 @@ namespace 便携式气体检测仪通用配置工具
             this.groupBox8.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox8.Name = "groupBox8";
             this.groupBox8.Padding = new System.Windows.Forms.Padding(2);
-            this.groupBox8.Size = new System.Drawing.Size(460, 233);
+            this.groupBox8.Size = new System.Drawing.Size(460, 252);
             this.groupBox8.TabIndex = 112;
             this.groupBox8.TabStop = false;
             this.groupBox8.Text = "原机传感器信息";
+            // 
+            // lbl_kb
+            // 
+            this.lbl_kb.AutoSize = true;
+            this.lbl_kb.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.lbl_kb.Location = new System.Drawing.Point(17, 222);
+            this.lbl_kb.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lbl_kb.Name = "lbl_kb";
+            this.lbl_kb.Size = new System.Drawing.Size(199, 20);
+            this.lbl_kb.TabIndex = 86;
+            this.lbl_kb.Text = "系数k：0.0000  b：0";
             // 
             // lbl_pbz
             // 
@@ -1436,13 +1449,13 @@ namespace 便携式气体检测仪通用配置工具
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.ClientSize = new System.Drawing.Size(1585, 789);
+            this.ClientSize = new System.Drawing.Size(1591, 806);
             this.Controls.Add(this.groupBox5);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "mainMenu";
-            this.Text = "便携式气体检测仪配置软件";
+            this.Text = "气体检测仪配置软件v1.0.0";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.mainMenu_FormClosing);
             this.Load += new System.EventHandler(this.mainMenu_Load);
             this.groupBox1.ResumeLayout(false);
@@ -1559,6 +1572,7 @@ namespace 便携式气体检测仪通用配置工具
         protected System.Windows.Forms.Timer timer_sensorrec;
         private System.Windows.Forms.Label lbl_cgqxx;
         private System.Windows.Forms.Label lbl_pbz;
+        private System.Windows.Forms.Label lbl_kb;
         private System.Windows.Forms.Button btn_drcgq;
         private System.Windows.Forms.Button btn_pzcgq;
         private System.Windows.Forms.Button btn_bccgq;

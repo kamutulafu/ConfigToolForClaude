@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -16,12 +16,12 @@ using System.Text.RegularExpressions;
 //添加 .NET System.Management引用
 namespace 便携式气体检测仪通用配置工具
 {
-    
-    
-    
+
+
+
     public partial class mainMenu : Form
     {
-      //  [StructLayoutAttribute(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
+        //  [StructLayoutAttribute(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
         struct Sensor_Name
         {
             public byte sensorName0;//传感器名称
@@ -55,11 +55,6 @@ namespace 便携式气体检测仪通用配置工具
         [StructLayout(LayoutKind.Sequential, Pack = 2)] //两字节对齐
         struct Sensor
         {
-
-            
-            
-             
-
             public float sensorRange;//传感器量程
             public float sensorCurentConcentration;//当前浓度值 
             public float sensorCurentADVal;//当前AD值
@@ -69,16 +64,16 @@ namespace 便携式气体检测仪通用配置工具
             public UInt16 zeroADVal;//零点浓度AD值
             public UInt16 onceADVal;//一级浓度AD值
             public float zeroConcentration;//零点浓度 
-             
-            
+
+
             public float onceConcentration;//一级浓度
 
-            
+
             public float lowAlarmVal;//低报警值
             public float highAlarmVal;//高报警值
 
-            public float displayFixedValMin;//固定显示值最小值
-            public float displayFixedValMax;//固定显示值最小值
+            public float displayFixedValMin;//屏蔽值范围L
+            public float displayFixedValMax;//屏蔽范围值H
             public float displayFixedVal;//固定显示值
 
             float c;//零点微调值*/
@@ -86,8 +81,8 @@ namespace 便携式气体检测仪通用配置工具
             public byte alarmType;//传感器报警方式//
             public byte adch;//AD通道 0xff代表串口类型传感器           
             public Sensor_Name sensor_Name;
-            public Sensor_Unit sensor_Unit;
-            public byte acc;//传感器精度
+            public Sensor_Unit sensor_Unit;  //显示单位
+            public byte acc;//传感器精度,小数点后面的位数
         }
         struct Sensor_Addr
         {
@@ -99,10 +94,11 @@ namespace 便携式气体检测仪通用配置工具
         }
         struct Node
         {
-          public  Sensor data;
-          public  Sensor_Addr sensor_Addr;
+            public Sensor data;
+            public Sensor_Addr sensor_Addr;
         }
-        struct DEVICE_ID {
+        struct DEVICE_ID
+        {
             public byte deviceID0;//用时间戳表示ID号//设备编号日期
             public byte deviceID1;//用时间戳表示ID号//设备编号日期
             public byte deviceID2;//用时间戳表示ID号//设备编号日期
@@ -112,7 +108,8 @@ namespace 便携式气体检测仪通用配置工具
             public byte deviceID6;//用时间戳表示ID号//设备编号日期
             public byte deviceID7;//用时间戳表示ID号//设备编号日期
         }
-        struct DEVICE_NAME {
+        struct DEVICE_NAME
+        {
             public byte deviceName0;//设备型号
             public byte deviceName1;//设备型号
             public byte deviceName2;//设备型号
@@ -123,7 +120,8 @@ namespace 便携式气体检测仪通用配置工具
             public byte deviceName7;//设备型号
 
         }
-        struct DEVICE_PRO_TIME{
+        struct DEVICE_PRO_TIME
+        {
             public byte dateTimeProduce0;//年月日 时//设备出厂日期
             public byte dateTimeProduce1;//年月日 时//设备出厂日期
             public byte dateTimeProduce2;//年月日 时//设备出厂日期
@@ -132,7 +130,8 @@ namespace 便携式气体检测仪通用配置工具
             public byte dateTimeProduce5;//年月日 时//设备出厂日期
 
         }
-        struct DEVICE_VER{ 
+        struct DEVICE_VER
+        {
             public byte deviceVersion0;//设备版本号
             public byte deviceVersion1;//设备版本号
             public byte deviceVersion2;//设备版本号
@@ -142,7 +141,8 @@ namespace 便携式气体检测仪通用配置工具
             public byte deviceVersion6;//设备版本号
             public byte deviceVersion7;//设备版本号
         }
-        struct DEVICE_RUN_TIME {
+        struct DEVICE_RUN_TIME
+        {
             public byte deviceRunTime0;//设备运行时间 
             public byte deviceRunTime1;//设备运行时间 
             public byte deviceRunTime2;//设备运行时间 
@@ -173,18 +173,18 @@ namespace 便携式气体检测仪通用配置工具
             public byte saveType;//存储方式
 
             public DEVICE_RUN_TIME dEVICE_RUN_TIME;
-            
+
             public UInt16 saveTime;//存储间隔时间 0-255s
             public byte alarmState;//报警状态
             public byte TX_ADDR;//通讯地址
-            
+
             public UInt16 saveNum;//存储条数
 
             public UInt16 deviceSleepTime;//设备息屏时间
             public DEVICE_SAVE_ADDR save_addr;
-            
+
             public DEVICE_BAUD dEVICE_BAUD;
-   
+
         }
         DEVICE_INFO deviceInfo = new DEVICE_INFO();
         DEVICE_INFO setDeviceInfo = new DEVICE_INFO();
@@ -194,7 +194,7 @@ namespace 便携式气体检测仪通用配置工具
         List<Node> setSensor = new List<Node>();//传感器链表
 
         Thread threadCom;
-        
+
         public mainMenu()
         {
             InitializeComponent();
@@ -215,8 +215,8 @@ namespace 便携式气体检测仪通用配置工具
             threadCom = new Thread(new ThreadStart(checkCom));
 
 
-          ///  MessageBox.Show(Math.Sqrt(4).ToString());
-          //  cmb_btl.SelectedIndex = 3;
+            ///  MessageBox.Show(Math.Sqrt(4).ToString());
+            //  cmb_btl.SelectedIndex = 3;
 
             if (!System.IO.Directory.Exists(Application.StartupPath + "/factoryfile"))
             {
@@ -244,8 +244,8 @@ namespace 便携式气体检测仪通用配置工具
             {
                 //cmb_cgq.Items.Add(System.IO.Path.GetFileNameWithoutExtension(files[i]));
             }
-           // if(cmb_cgq.Items.Count != 0)
-           // cmb_cgq.SelectedIndex = 0;
+            // if(cmb_cgq.Items.Count != 0)
+            // cmb_cgq.SelectedIndex = 0;
             if (files.Length != 0)
             {
                 string path = files[0];
@@ -258,20 +258,20 @@ namespace 便携式气体检测仪通用配置工具
 
                 fs.Read(array, 0, array.Length);
 
-                setDeviceInfo = (DEVICE_INFO)BytesToStuct(array,typeof(DEVICE_INFO));
-                
+                setDeviceInfo = (DEVICE_INFO)BytesToStuct(array, typeof(DEVICE_INFO));
+
                 fs.Close();
-                if(cmb_sbxh.Items.Count != 0)
-                cmb_sbxh.SelectedIndex = 0;
+                if (cmb_sbxh.Items.Count != 0)
+                    cmb_sbxh.SelectedIndex = 0;
             }
             txb_timefac.Text = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
-            
+
 
         }
         int lastBufLen = 0;
         public void checkCom()
         {
-            
+
             int bufLen = 1;
             while (true)
             {
@@ -282,20 +282,20 @@ namespace 便携式气体检测仪通用配置工具
                 {
                     this.BeginInvoke(new Action(() =>
                     {
-                        updateInfoText("端口："+"检测到 "+buf[bufLen - 1]);
+                        updateInfoText("端口：" + "检测到 " + buf[bufLen - 1]);
                         cmb_COM.Items.Clear();
 
                         foreach (string dat in buf)
-                        { 
+                        {
                             cmb_COM.Items.Add(dat);
                         }
-                        cmb_COM.Text = buf[bufLen-1];
+                        cmb_COM.Text = buf[bufLen - 1];
                         lastBufLen = bufLen;
-                    }));                   
+                    }));
                 }
-                if (bufLen < lastBufLen )
+                if (bufLen < lastBufLen)
                 {
-                    
+
                     this.BeginInvoke(new Action(() =>
                     {
                         bool exsit = false;//存在  
@@ -309,7 +309,7 @@ namespace 便携式气体检测仪通用配置工具
                             }
                         }
                         if (exsit == false)
-                        { 
+                        {
                             btn_com_conect.Enabled = true;
                             btn_com_discon.Enabled = false;
                             updateInfoText("设备：设备已断开连接！");
@@ -320,10 +320,10 @@ namespace 便携式气体检测仪通用配置工具
                         lastBufLen = bufLen;
                     }));
                 }
-                       
+
             }
-            
-           
+
+
         }
 
         public void updateSetDeviceInfo()
@@ -360,7 +360,7 @@ namespace 便携式气体检测仪通用配置工具
             }
             txb_ccsj.Text = setDeviceInfo.saveTime.ToString();
             txb_kjys.Text = setDeviceInfo.openTime.ToString();
-            
+
             switch (setDeviceInfo.deviceSleepTime)
             {
                 case 30:
@@ -382,7 +382,7 @@ namespace 便携式气体检测仪通用配置工具
                     cmb_xpsj.SelectedIndex = 5;
                     break;
             }
-           
+
             txb_ccts.Text = setDeviceInfo.saveNum.ToString();
 
             if (setDeviceInfo.saveType < 3)
@@ -393,8 +393,8 @@ namespace 便携式气体检测仪通用配置工具
             {
                 cmb_ccfs.SelectedIndex = 0;
             }
-            
-      
+
+
         }
 
         /// <summary>
@@ -486,11 +486,11 @@ namespace 便携式气体检测仪通用配置工具
         public void setDeviceTime()
         {
             byte[] date = new byte[7];
-            
+
             string buf = DateTime.Now.ToString("yyyyMMddHHmmss");
-           
-            int temp = int.Parse(buf.Substring(0,2));
-            date[1] = (byte)((temp /   10)<<4);
+
+            int temp = int.Parse(buf.Substring(0, 2));
+            date[1] = (byte)((temp / 10) << 4);
             date[1] |= (byte)(temp % 10);
             temp = int.Parse(buf.Substring(2, 2));
             date[0] = (byte)((temp / 10) << 4);
@@ -510,25 +510,25 @@ namespace 便携式气体检测仪通用配置工具
             temp = int.Parse(buf.Substring(12, 2));
             date[6] = (byte)((temp / 10) << 4);
             date[6] |= (byte)(temp % 10);//日                                         
-            writeMutiReg(date,0x1000);
+            writeMutiReg(date, 0x1000);
         }
 
-        public void writeMutiReg(byte[] dat,UInt16 addr)
+        public void writeMutiReg(byte[] dat, UInt16 addr)
         {
-            byte[] sendeDat = new byte[dat.Length+8];
+            byte[] sendeDat = new byte[dat.Length + 8];
             sendeDat[0] = 0x01;//地址
             sendeDat[1] = 0x10;//功能码
-            sendeDat[2] = (byte)(addr>>8);//地址高位
+            sendeDat[2] = (byte)(addr >> 8);//地址高位
             sendeDat[3] = (byte)(addr & 0x00ff);//地址低位
-            sendeDat[4] =(byte)(dat.Length/2&0x000000FF);
+            sendeDat[4] = (byte)(dat.Length / 2 & 0x000000FF);
             sendeDat[5] = (byte)(dat.Length & 0x000000FF);
-            for(int i = 6; i<dat.Length+6;i++)
+            for (int i = 6; i < dat.Length + 6; i++)
             {
-                sendeDat[i] = dat[i-6];
+                sendeDat[i] = dat[i - 6];
             }
-            Int16 crc = CRC16(sendeDat, sendeDat.Length-2);
-            sendeDat[dat.Length+8 - 2] = (byte)((crc & 0xff00)>>8);
-            sendeDat[dat.Length+8 - 1] = (byte)(crc & 0x00ff);
+            Int16 crc = CRC16(sendeDat, sendeDat.Length - 2);
+            sendeDat[dat.Length + 8 - 2] = (byte)((crc & 0xff00) >> 8);
+            sendeDat[dat.Length + 8 - 1] = (byte)(crc & 0x00ff);
             com_write(sendeDat);
         }
         public void readMutiReg(UInt16 addr, int len)
@@ -540,38 +540,38 @@ namespace 便携式气体检测仪通用配置工具
             sendeDat[3] = (byte)(addr & 0x00ff);//地址低位
             sendeDat[4] = (byte)(len >> 8);//长度高位
             sendeDat[5] = (byte)(len & 0x00ff);//长度低位
-           
+
             Int16 crc = CRC16(sendeDat, sendeDat.Length - 2);
             sendeDat[6] = (byte)((crc & 0xff00) >> 8);
             sendeDat[7] = (byte)(crc & 0x00ff);
             com_write(sendeDat);
         }
         public delegate void mySerialPortWrite(byte[] buffer, int offset, int count);//委托
-        
+
         public void com_write(byte[] dat)
         {
             mySerialPortWrite SerialPortWrite = mySerialPort.Write;
             try
             {
-                
-                   SerialPortWrite(dat, 0, dat.Length); 
-                 
-                    
 
-                
+                SerialPortWrite(dat, 0, dat.Length);
+
+
+
+
                 if (timer_com.Enabled == false)
                 {
                     timer_com.Enabled = true;
                 }
-                timer_com.Start();                
+                timer_com.Start();
             }
             catch (Exception xx)
             {
                 btn_com_conect.Enabled = true;
                 btn_com_discon.Enabled = false;
-                updateInfoText("主机："+xx.Message);
+                updateInfoText("主机：" + xx.Message);
             }
-         
+
         }
         /// 结构体转byte数组
         /// </summary>
@@ -581,7 +581,7 @@ namespace 便携式气体检测仪通用配置工具
         {
             //得到结构体的大小
             int size = Marshal.SizeOf(structObj);
-           // MessageBox.Show(size.ToString());
+            // MessageBox.Show(size.ToString());
             //创建byte数组
             byte[] bytes = new byte[size];
             //分配结构体大小的内存空间
@@ -626,7 +626,7 @@ namespace 便携式气体检测仪通用配置工具
         {
             count++;
             lsb_opinfo.Items.Add(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss:fff"));
-            lsb_opinfo.Items.Add( dat + " (" + count.ToString() + ")");
+            lsb_opinfo.Items.Add(dat + " (" + count.ToString() + ")");
             lsb_opinfo.TopIndex = lsb_opinfo.Items.Count - 1;
         }
         //连接设备
@@ -670,15 +670,15 @@ namespace 便携式气体检测仪通用配置工具
                     cmb_COM.Enabled = false;
                     groupBox2.Enabled = true;
                     groupBox5.Enabled = true;
-                 //   timer_ref.Start();                          //
+                    //   timer_ref.Start();                          //
                 }
             }
 
-            
+
             //打开异常，输出提示信息
-            catch(Exception xx)
+            catch (Exception xx)
             {
-                updateInfoText(xx.Message);   
+                updateInfoText(xx.Message);
             }
         }
 
@@ -691,7 +691,7 @@ namespace 便携式气体检测仪通用配置工具
             switch (sen.data.acc)
             {
                 case 0:
-                    ssz =  sen.data.sensorCurentConcentration.ToString("f0");
+                    ssz = sen.data.sensorCurentConcentration.ToString("f0");
                     break;
                 case 1:
                     ssz = sen.data.sensorCurentConcentration.ToString("f1");
@@ -699,33 +699,34 @@ namespace 便携式气体检测仪通用配置工具
                 case 2:
                     ssz = sen.data.sensorCurentConcentration.ToString("f2");
                     break;
-            }    
-            lbl_cgqssz.Text = Encoding.Default.GetString(StructToBytes(sen.data.sensor_Name)).TrimEnd('\0') + "： "+ ssz  +" " + Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  AD值： " + sen.data.sensorCurentADVal.ToString("f0");
-            lbl_cgqxx.Text = "传感器量程：" + sen.data.sensorRange.ToString("f0") +" "+ Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  显示精度： " + (sen.data.acc).ToString() + "位小数";
-            lbl_ldnd.Text = "零点浓度：" + sen.data.zeroConcentration.ToString() +" " + Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  零点AD：" + sen.data.zeroADVal.ToString();
+            }
+            lbl_cgqssz.Text = Encoding.Default.GetString(StructToBytes(sen.data.sensor_Name)).TrimEnd('\0') + "： " + ssz + " " + Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  AD值： " + sen.data.sensorCurentADVal.ToString("f0");
+            lbl_cgqxx.Text = "传感器量程：" + sen.data.sensorRange.ToString("f0") + " " + Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  显示精度： " + (sen.data.acc).ToString() + "位小数";
+            lbl_ldnd.Text = "零点浓度：" + sen.data.zeroConcentration.ToString() + " " + Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  零点AD：" + sen.data.zeroADVal.ToString();
             lbl_jznd.Text = "校准浓度：" + sen.data.onceConcentration.ToString() + " " + Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  校准AD：" + sen.data.onceADVal.ToString();
-
-            lbl_bjz.Text = "低报警值：" + sen.data.lowAlarmVal.ToString() + " " + Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  高报警值：" + sen.data.highAlarmVal.ToString() +" "+
+            lbl_bjz.Text = "低报警值：" + sen.data.lowAlarmVal.ToString() + " " + Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0') + "  高报警值：" + sen.data.highAlarmVal.ToString() + " " +
                 Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0');
-            lbl_pbz.Text = "屏蔽值："+ sen.data.displayFixedValMin.ToString() + " 到 " + sen.data.displayFixedValMax.ToString() + " 显示 " + sen.data.displayFixedVal.ToString()+" " + Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0');
-                   
+            lbl_pbz.Text = "屏蔽值：" + sen.data.displayFixedValMin.ToString() + " 到 " + sen.data.displayFixedValMax.ToString() + " 显示 " + sen.data.displayFixedVal.ToString() + " " + Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit)).TrimEnd('\0');
+            string kStr = sen.data.k.ToString("0.000000");
+            string bStr = sen.data.b.ToString("0.0000");
+            lbl_kb.Text = "系数k：" + kStr + "    系数b：" + bStr;
         }
 
         public UInt32 bigtosmallint(UInt32 data)
         {
-            
+
             return data;
         }
         public void updateDeviceText()
         {
             if (BitConverter.ToInt64(StructToBytes(deviceInfo.deviceID), 0) == -1)
             {
-                
-                if(txb_sbid.Text != "设备ID：" + "未配置")
-                updateInfoText("出厂日期：未出厂");
+
+                if (txb_sbid.Text != "设备ID：" + "未配置")
+                    updateInfoText("出厂日期：未出厂");
                 txb_sbid.Text = "设备ID：" + "未配置"; //
                 txb_sbid.ForeColor = Color.Red;
-              //  updateSensorUI
+                //  updateSensorUI
             }
             else
             {
@@ -740,13 +741,13 @@ namespace 便携式气体检测仪通用配置工具
                 tmp_id[6] = deviceInfo.deviceID.deviceID1;
                 tmp_id[7] = deviceInfo.deviceID.deviceID0;
                 if (txb_sbid.Text != "设备ID：" + Regex.Replace(BitConverter.ToString(tmp_id), @"[-]", "").TrimStart('0'))
-                    updateInfoText("出厂日期：" + GetDateTime(BitConverter.ToInt64(StructToBytes(deviceInfo.deviceID), 0)));
+                    updateInfoText("出厂日期：" + GetDateTimeText(BitConverter.ToInt64(StructToBytes(deviceInfo.deviceID), 0)));
                 txb_sbid.Text = "设备ID：" + Regex.Replace(BitConverter.ToString(tmp_id), @"[-]", "").TrimStart('0'); //去掉'-'
                 txb_sbid.ForeColor = Color.Black;
-               
+
             }
 
-            lbl_sbxh.Text = "设备型号："+ Encoding.Default.GetString(StructToBytes(deviceInfo.deviceName));
+            lbl_sbxh.Text = "设备型号：" + Encoding.Default.GetString(StructToBytes(deviceInfo.deviceName));
             lbl_bbh.Text = "版本号：" + Encoding.Default.GetString(StructToBytes(deviceInfo.dEVICE_VER));
             lbl_kjys.Text = "开机延时：" + deviceInfo.openTime.ToString() + "s";
             lbl_xpsj.Text = "息屏时间：" + deviceInfo.deviceSleepTime + "s";
@@ -755,26 +756,18 @@ namespace 便携式气体检测仪通用配置工具
 
 
 
-            byte[] temp = StructToBytes(deviceInfo.dEVICE_PRO_TIME);
-            string hexOutput = "";
-            for (int i = 0; i < temp.Length; i++)
-            {
-                hexOutput += (temp[i] >> 4).ToString();
-                hexOutput += (temp[i] & 0x0F).ToString();
-            }
-            DateTime dt = DateTime.ParseExact(hexOutput, "yyyyMMddHHmm", System.Globalization.CultureInfo.CurrentCulture);
-            lbl_chsj.Text = "出货时间："+dt.ToString();
+            lbl_chsj.Text = "出货时间：" + GetProduceTimeText(deviceInfo.dEVICE_PRO_TIME);
 
 
 
 
-            UInt32 temp1 = BitConverter.ToUInt32(StructToBytes(deviceInfo.dEVICE_RUN_TIME),0);
+            UInt32 temp1 = BitConverter.ToUInt32(StructToBytes(deviceInfo.dEVICE_RUN_TIME), 0);
 
             float htime = (float)(temp1 / 60.0);
             htime = htime / 60;
 
             lbl_yxsj.Text = "运行时间(h)：" + htime.ToString("f4");
-    
+
 
             switch (deviceInfo.saveType)
             {
@@ -788,7 +781,7 @@ namespace 便携式气体检测仪通用配置工具
                     lbl_ccfs.Text = "存储方式：" + "循环存储";
                     break;
             }
-            
+
             lbl_ccts.Text = "存储条数：" + deviceInfo.saveNum.ToString();
             byte[] tmp_addr = new byte[4]; // 反序数组
 
@@ -802,7 +795,7 @@ namespace 便携式气体检测仪通用配置工具
             switch (deviceInfo.alarmState)
             {
                 case 0:
-                    lbl_bjzt.Text = "报警状态：" +"未报警";
+                    lbl_bjzt.Text = "报警状态：" + "未报警";
                     lbl_bjzt.ForeColor = Color.Black;
                     break;
                 case 1:
@@ -818,9 +811,9 @@ namespace 便携式气体检测仪通用配置工具
                     lbl_bjzt.ForeColor = Color.Red;
                     break;
             }
-            lbl_btl.Text = "波特率：" + BitConverter.ToInt32(StructToBytes(deviceInfo.dEVICE_BAUD),0).ToString();
-            
-                // deviceInfo.deviceID = (DEVICE_ID)BytesToStuct(buf, typeof(DEVICE_ID));
+            lbl_btl.Text = "波特率：" + BitConverter.ToInt32(StructToBytes(deviceInfo.dEVICE_BAUD), 0).ToString();
+
+            // deviceInfo.deviceID = (DEVICE_ID)BytesToStuct(buf, typeof(DEVICE_ID));
         }
 
         byte[] read_buf = new byte[1024];//传感器数据缓冲区
@@ -830,8 +823,8 @@ namespace 便携式气体检测仪通用配置工具
         {
             try
             {
-               Thread.Sleep(1);
-                
+                Thread.Sleep(1);
+
                 byte[] buf = new byte[mySerialPort.BytesToRead];//定义byte数组,serialPort读取数据
                 mySerialPort.Read(buf, 0, buf.Length);
                 for (int i = 0; i < buf.Length; i++)
@@ -852,7 +845,7 @@ namespace 便携式气体检测仪通用配置工具
             {
                 MessageBox.Show(xx.Message);
             }
-            
+
         }
 
         //断开设备
@@ -861,7 +854,7 @@ namespace 便携式气体检测仪通用配置工具
             timer_com.Stop();
             timer_ref.Stop();
             timer_sensorrec.Stop();
-        //    Thread.Sleep(200);
+            //    Thread.Sleep(200);
             try
             {
                 byte[] array_buf = new byte[mySerialPort.BytesToRead];//定义byte数组,serialPort读取数据
@@ -889,18 +882,18 @@ namespace 便携式气体检测仪通用配置工具
                 groupBox2.Enabled = false;
                 groupBox5.Enabled = false;
             }
-            
+
         }
 
         private void mainMenu_FormClosing(object sender, FormClosingEventArgs e)
         {
-            threadCom.Abort() ;
+            threadCom.Abort();
         }
 
         private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if(mySerialPort.IsOpen == false)
-            mySerialPort.PortName = cmb_COM.Text;
+            if (mySerialPort.IsOpen == false)
+                mySerialPort.PortName = cmb_COM.Text;
         }
 
         private void label16_Click(object sender, EventArgs e)
@@ -916,7 +909,7 @@ namespace 便携式气体检测仪通用配置工具
 
         private void btn_freshcon_Click(object sender, EventArgs e)
         {
-            readMutiReg(0x3000,StructToBytes(deviceInfo).Length);
+            readMutiReg(0x3000, StructToBytes(deviceInfo).Length);
         }
 
         private void lsb_opinfo_DrawItem(object sender, DrawItemEventArgs e)
@@ -962,8 +955,8 @@ namespace 便携式气体检测仪通用配置工具
                 {
                     mybsh = Brushes.Red;
                 }
-                
-                
+
+
                 else if (lsb_opinfo.Items[e.Index].ToString().IndexOf("主机") != -1)
                 {
                     mybsh = Brushes.Blue;
@@ -990,7 +983,7 @@ namespace 便携式气体检测仪通用配置工具
             return timeStamp;
         }
 
- 
+
         /// <summary>  
         /// 时间戳Timestamp转换成日期  
         /// </summary>  
@@ -998,19 +991,58 @@ namespace 便携式气体检测仪通用配置工具
         /// <returns></returns>  
         private DateTime GetDateTime(long timeStamp)
         {
-            DateTime dtStart = TimeZone.CurrentTimeZone.ToLocalTime(new DateTime(1970, 1, 1));
-            TimeSpan toNow = new TimeSpan(long.Parse( timeStamp.ToString()+"0000000"));
-            DateTime targetDt = dtStart.Add(toNow);
-            return dtStart.Add(toNow);
-        } 
+            DateTime dtStart = new DateTime(1970, 1, 1, 8, 0, 0);
+            long maxSeconds = (DateTime.MaxValue.Ticks - dtStart.Ticks) / TimeSpan.TicksPerSecond;
+            long minSeconds = (DateTime.MinValue.Ticks - dtStart.Ticks) / TimeSpan.TicksPerSecond;
+            if (timeStamp > maxSeconds || timeStamp < minSeconds)
+            {
+                return DateTime.MinValue;
+            }
+            return dtStart.AddSeconds(timeStamp);
+        }
 
-        
+        private string GetDateTimeText(long timeStamp)
+        {
+            DateTime dt = GetDateTime(timeStamp);
+            if (dt == DateTime.MinValue)
+            {
+                return "无效";
+            }
+            return dt.ToString();
+        }
+
+        private string GetProduceTimeText(DEVICE_PRO_TIME produceTime)
+        {
+            byte[] temp = StructToBytes(produceTime);
+            StringBuilder hexOutput = new StringBuilder(temp.Length * 2);
+            for (int i = 0; i < temp.Length; i++)
+            {
+                int high = (temp[i] >> 4) & 0x0F;
+                int low = temp[i] & 0x0F;
+                if (high > 9 || low > 9)
+                {
+                    return "无效";
+                }
+                hexOutput.Append(high);
+                hexOutput.Append(low);
+            }
+            DateTime dt;
+            if (!DateTime.TryParseExact(hexOutput.ToString(), "yyyyMMddHHmm",
+                System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.None, out dt))
+            {
+                return "无效";
+            }
+            return dt.ToString();
+        }
+
+
 
         private void label17_Click(object sender, EventArgs e)
         {
-            
+
         }
-   
+
         private void timer1_Tick(object sender, EventArgs e)
         {
             if (mySerialPort.IsOpen == true)
@@ -1019,13 +1051,13 @@ namespace 便携式气体检测仪通用配置工具
             }
             if (btn_ref.Enabled == true && setSensor[1].data.adch != 0)
             {
-            //   btn_pzcgq.PerformClick();
-              //   btn_ref.PerformClick();
-              //  btn_ref.Enabled = false;
-              //  checkedListBox2.Items.Clear();
-               // readMutiReg(0x3000, StructToBytes(deviceInfo).Length);
+                //   btn_pzcgq.PerformClick();
+                //   btn_ref.PerformClick();
+                //  btn_ref.Enabled = false;
+                //  checkedListBox2.Items.Clear();
+                // readMutiReg(0x3000, StructToBytes(deviceInfo).Length);
             }
-          //  MessageBox.Show(timer1.Interval.ToString());
+            //  MessageBox.Show(timer1.Interval.ToString());
         }
 
         private void groupBox4_Enter(object sender, EventArgs e)
@@ -1035,7 +1067,7 @@ namespace 便携式气体检测仪通用配置工具
 
         private void button1_Click_1(object sender, EventArgs e)
         {
-           
+
             txb_timefac.Text = DateTime.Now.ToString();
         }
         //保存配置
@@ -1057,10 +1089,8 @@ namespace 便携式气体检测仪通用配置工具
                 str += "(";
                 for (int i = 0; i < setSensor.Count; i++)
                 {
-                   
                     if (checkedListBox1.GetItemChecked(i))
                     {
-
                         Node sen_buf = setSensor[i];
                         sen_buf.data.zeroConcentration = 0;
                         setSensor[i] = sen_buf;
@@ -1071,7 +1101,7 @@ namespace 便携式气体检测仪通用配置工具
                         sen_buf.data.zeroConcentration = 80000;
                         setSensor[i] = sen_buf;
                     }
-                     
+
                     if (setSensor[i].data.zeroConcentration < 70000 && !Encoding.Default.GetString(StructToBytes(setSensor[i].data.sensor_Name)).Trim('\0').Contains("电池") && !Encoding.Default.GetString(StructToBytes(setSensor[i].data.sensor_Name)).Trim('\0').Contains("温度"))
                     {
                         str += Encoding.Default.GetString(StructToBytes(setSensor[i].data.sensor_Name)).Trim('\0');
@@ -1079,8 +1109,6 @@ namespace 便携式气体检测仪通用配置工具
                         str += Encoding.Default.GetString(StructToBytes(setSensor[i].data.sensor_Unit)).Trim('\0');
                         str += "   ";
                     }
-
-
                 }
                 str += txb_sbxh.Text;
                 str += ")";
@@ -1090,24 +1118,24 @@ namespace 便携式气体检测仪通用配置工具
             {
                 return;
             }
-           
+
             if (dlg.ShowDialog() != DialogResult.OK)
             {
                 updateInfoText("您选择了取消保存！");
                 return;
             }
-           // string path = Application.StartupPath + "/deviceset" + "/"+cmb_sbxh.Text+".ini";
+            // string path = Application.StartupPath + "/deviceset" + "/"+cmb_sbxh.Text+".ini";
             FileStream fs = new FileStream(dlg.FileName, FileMode.Create, FileAccess.Write);//创建写入文件 
             byte[] array = StructToBytes(setDeviceInfo);
             fs.Write(array, 0, array.Length);
             array[0] = (byte)setSensor.Count;//写入传感个数
             fs.Write(array, 0, 1);
 
-            for (int i = 0; i < setSensor.Count;i++)
+            for (int i = 0; i < setSensor.Count; i++)
             {
-               array = StructToBytes(setSensor[i]);
-               fs.Write(array, 0, array.Length);
-             //   MessageBox.Show(array.Length.ToString());
+                array = StructToBytes(setSensor[i]);
+                fs.Write(array, 0, array.Length);
+                //   MessageBox.Show(array.Length.ToString());
             }
             array = System.Text.Encoding.Default.GetBytes(txb_bzxx.Text);
             fs.Write(array, 0, array.Length);
@@ -1132,18 +1160,16 @@ namespace 便携式气体检测仪通用配置工具
             byte[] array_buf = new byte[mySerialPort.BytesToRead];//定义byte数组,serialPort读取数据
             mySerialPort.Read(array_buf, 0, array_buf.Length);
             Array.Clear(read_buf, 0, read_buflen);
-            read_buflen = 0;         
+            read_buflen = 0;
             string buf = "";
             if (BitConverter.ToInt64(StructToBytes(deviceInfo.deviceID), 0) == -1 || BitConverter.ToInt64(StructToBytes(deviceInfo.deviceID), 0) == 0)//没有配置 配置ID
             {
-
                 byte[] temp_id = BitConverter.GetBytes(GetTimeStamp(DateTime.Now));
                 setDeviceInfo.deviceID = (DEVICE_ID)BytesToStuct(temp_id, typeof(DEVICE_ID));//设置ID
                 setDeviceInfo.dEVICE_RUN_TIME.deviceRunTime0 = 0;
                 setDeviceInfo.dEVICE_RUN_TIME.deviceRunTime1 = 0;
                 setDeviceInfo.dEVICE_RUN_TIME.deviceRunTime2 = 0;
                 setDeviceInfo.dEVICE_RUN_TIME.deviceRunTime3 = 0;
-
             }
             else
             {
@@ -1174,7 +1200,6 @@ namespace 便携式气体检测仪通用配置工具
             }
             else
             {
-
                 string buf1 = DateTime.Now.ToString("yyyyMMddHHmmss");
                 int temp;
                 temp = int.Parse(buf1.Substring(0, 2));
@@ -1203,8 +1228,6 @@ namespace 便携式气体检测仪通用配置工具
             updateInfoText("主机：开始设置设备信息！");
             writeMutiReg(deviceinfo, 0x3000);
 
-
-
             byte[] tmp_id = new byte[8]; // 反序数组
             tmp_id[0] = setDeviceInfo.deviceID.deviceID7;
             tmp_id[1] = setDeviceInfo.deviceID.deviceID6;
@@ -1214,20 +1237,11 @@ namespace 便携式气体检测仪通用配置工具
             tmp_id[5] = setDeviceInfo.deviceID.deviceID2;
             tmp_id[6] = setDeviceInfo.deviceID.deviceID1;
             tmp_id[7] = setDeviceInfo.deviceID.deviceID0;
-            string path = Application.StartupPath + "/factoryfile" + "/" + Regex.Replace(lbl_sbxh.Text, @"[设备型号：]", "")+ " "+ Regex.Replace(BitConverter.ToString(tmp_id), @"[-]", "").TrimStart('0') + ".txt";
+            string path = Application.StartupPath + "/factoryfile" + "/" + Regex.Replace(lbl_sbxh.Text, @"[设备型号：]", "") + " " + Regex.Replace(BitConverter.ToString(tmp_id), @"[-]", "").TrimStart('0') + ".txt";
             buf += lbl_sbxh.Text + "\r\n";
-            buf += "设备ID：" +  Regex.Replace(BitConverter.ToString(tmp_id), @"[-]", "") + "\r\n";
-            buf += "出厂时间：" + GetDateTime(BitConverter.ToInt64(StructToBytes(setDeviceInfo.deviceID), 0)) + "\r\n";
-            byte[] temp1 = StructToBytes(deviceInfo.dEVICE_PRO_TIME);
-            string hexOutput = "";
-            for (int i = 0; i < temp1.Length; i++)
-            {
-                hexOutput += (temp1[i] >> 4).ToString();
-                hexOutput += (temp1[i] & 0x0F).ToString();
-            }
-            DateTime dt = DateTime.ParseExact(hexOutput, "yyyyMMddHHmm", System.Globalization.CultureInfo.CurrentCulture);
-    
-            buf += "出货时间：" + dt.ToString() + "\r\n";
+            buf += "设备ID：" + Regex.Replace(BitConverter.ToString(tmp_id), @"[-]", "") + "\r\n";
+            buf += "出厂时间：" + GetDateTimeText(BitConverter.ToInt64(StructToBytes(setDeviceInfo.deviceID), 0)) + "\r\n";
+            buf += "出货时间：" + GetProduceTimeText(setDeviceInfo.dEVICE_PRO_TIME) + "\r\n";
             buf += "传感器名称：";
             for (int i = 0; i < sensor.Count; i++)
             {
@@ -1235,11 +1249,9 @@ namespace 便携式气体检测仪通用配置工具
                 {
                     if (sensor[i].data.zeroConcentration <= 70000)
                     {
-                        buf += Encoding.Default.GetString(StructToBytes(sensor[i].data.sensor_Name)).TrimEnd('\0')  +  " ";
+                        buf += Encoding.Default.GetString(StructToBytes(sensor[i].data.sensor_Name)).TrimEnd('\0') + " ";
                     }
                 }
-              
-                
             }
 
             FileStream fs = new FileStream(path, FileMode.Create, FileAccess.Write);//创建写入文件 
@@ -1249,14 +1261,14 @@ namespace 便携式气体检测仪通用配置工具
             streamWriter.Flush();
             streamWriter.Close();
             fs.Close();
-            
+
             btn_sbcc.Enabled = true;
             timer_ref.Start();
         }
 
         private void cmb_sbxh_SelectedIndexChanged(object sender, EventArgs e)
         {
-           
+
             string path = Application.StartupPath + "/deviceset" + "/" + cmb_sbxh.Text + ".ini";
 
             FileStream fs = new FileStream(path, FileMode.Open);//创建写入文件 
@@ -1270,7 +1282,7 @@ namespace 便携式气体检测仪通用配置工具
             setDeviceInfo = (DEVICE_INFO)BytesToStuct(array, typeof(DEVICE_INFO));
 
             fs.Close();
-       //  setDeviceInfo.deviceName = (DEVICE_NAME)BytesToStuct(byteArray, typeof(DEVICE_NAME));
+            //  setDeviceInfo.deviceName = (DEVICE_NAME)BytesToStuct(byteArray, typeof(DEVICE_NAME));
 
             updateSetDeviceInfo();
         }
@@ -1288,20 +1300,20 @@ namespace 便携式气体检测仪通用配置工具
         }
 
         private void txb_ver_TextChanged(object sender, EventArgs e)
-        { 
+        {
             byte[] byteArray = new byte[Marshal.SizeOf(typeof(DEVICE_VER))];
-            byte[] tempByte =    System.Text.Encoding.Default.GetBytes(txb_ver.Text);
+            byte[] tempByte = System.Text.Encoding.Default.GetBytes(txb_ver.Text);
             for (int i = 0; i < tempByte.Length; i++)
             {
                 byteArray[i] = tempByte[i];
             }
-            setDeviceInfo.dEVICE_VER = (DEVICE_VER)BytesToStuct(byteArray,typeof(DEVICE_VER));
+            setDeviceInfo.dEVICE_VER = (DEVICE_VER)BytesToStuct(byteArray, typeof(DEVICE_VER));
         }
 
         private void txb_txid_TextChanged(object sender, EventArgs e)
         {
-            if(txb_txid.Text != "")
-            setDeviceInfo.TX_ADDR = byte.Parse(txb_txid.Text);
+            if (txb_txid.Text != "")
+                setDeviceInfo.TX_ADDR = byte.Parse(txb_txid.Text);
         }
 
 
@@ -1311,16 +1323,16 @@ namespace 便携式气体检测仪通用配置工具
             switch (cmb_btl.SelectedIndex)
             {
                 case 0:
-                    temp = 1200 ;
+                    temp = 1200;
                     break;
                 case 1:
-                    temp = 2400 ;
+                    temp = 2400;
                     break;
                 case 2:
                     temp = 4800;
                     break;
                 case 3:
-                    temp = 9600 ;
+                    temp = 9600;
                     break;
                 case 4:
                     temp = 19200;
@@ -1378,8 +1390,8 @@ namespace 便携式气体检测仪通用配置工具
 
         private void txb_ccsj_TextChanged(object sender, EventArgs e)
         {
-            if(txb_ccsj.Text != "")
-            setDeviceInfo.saveTime = UInt16.Parse( txb_ccsj.Text );
+            if (txb_ccsj.Text != "")
+                setDeviceInfo.saveTime = UInt16.Parse(txb_ccsj.Text);
         }
 
         private void cmb_ccfs_SelectedIndexChanged(object sender, EventArgs e)
@@ -1389,7 +1401,7 @@ namespace 便携式气体检测仪通用配置工具
                 case 1:
                     setDeviceInfo.saveType = 1;
                     break;
-               case 2:
+                case 2:
                     setDeviceInfo.saveType = 2;
                     break;
                 default:
@@ -1428,7 +1440,7 @@ namespace 便携式气体检测仪通用配置工具
                     size = Marshal.SizeOf(sensor[0]);
                     array = new byte[size];
                     fs.Read(array, 0, array.Length);
-                    setSensor.Add( (Node)BytesToStuct(array, typeof(Node)));
+                    setSensor.Add((Node)BytesToStuct(array, typeof(Node)));
                     if (setSensor[i].data.zeroConcentration <= 70000)
                     {
                         checkedListBox1.Items.Add(Encoding.Default.GetString(StructToBytes(setSensor[i].data.sensor_Name)).TrimEnd('\0'), true);
@@ -1460,8 +1472,8 @@ namespace 便携式气体检测仪通用配置工具
 
         private void txb_ccts_TextChanged(object sender, EventArgs e)
         {
-            if(txb_ccts.Text!="")
-            setDeviceInfo.saveNum = UInt16.Parse(txb_ccts.Text);
+            if (txb_ccts.Text != "")
+                setDeviceInfo.saveNum = UInt16.Parse(txb_ccts.Text);
         }
 
         Int16 end_addr = 0;
@@ -1484,14 +1496,14 @@ namespace 便携式气体检测仪通用配置工具
                 crc1 = CRC16(read_buf, 62);
             }
             else
-            { 
+            {
                 crc = read_buf[read_buflen - 2];
                 crc = (Int16)(crc << 8);
                 crc |= read_buf[read_buflen - 1];
                 crc1 = CRC16(read_buf, read_buflen - 2);
             }
-            
-            
+
+
             if (crc != crc1)
             {
                 Array.Clear(read_buf, 0, read_buflen);
@@ -1507,9 +1519,9 @@ namespace 便携式气体检测仪通用配置工具
 
 
             if (read_buf[0] == 0x01 || read_buf[0] == 0x00 || read_buf[0] == 0xf1)
-             {
-                 if (read_buf[1] == 0x10)
-                 {
+            {
+                if (read_buf[1] == 0x10)
+                {
                     if (read_buf[2] == 0x10 && read_buf[3] == 0x00)
                     {
                         this.BeginInvoke(new Action(() =>//连接成功
@@ -1519,16 +1531,16 @@ namespace 便携式气体检测仪通用配置工具
                             Array.Clear(read_buf, 0, read_buflen);
                             read_buflen = 0;
                             timer_ref.Start();
-                           // Thread.Sleep(200);
+                            // Thread.Sleep(200);
                             readMutiReg(0x3000, StructToBytes(deviceInfo).Length);
-                            
+
                             return;
                         }));
                     }
                     else if (read_buf[2] / 0x10 == 2)
                     {
-                          
-                        Int16 addr =(Int16) (read_buf[2] << 8);                    
+
+                        Int16 addr = (Int16)(read_buf[2] << 8);
                         addr |= read_buf[3];
                         if (addr != end_addr)
                         {
@@ -1544,7 +1556,7 @@ namespace 便携式气体检测仪通用配置工具
                                 writeMutiReg(sendArray, (ushort)(addr));
                                 updateInfoText("设备：配置传感器成功！");
                                 Thread.Sleep(300);
-                               // readMutiReg(0x3000, StructToBytes(deviceInfo).Length);
+                                // readMutiReg(0x3000, StructToBytes(deviceInfo).Length);
                                 btn_pzcgq.Enabled = true;
                             }
                             else
@@ -1562,10 +1574,10 @@ namespace 便携式气体检测仪通用配置工具
                         }
                         else
                         {
-                          //  updateInfoText("设备：配置传感器失败！");
+                            //  updateInfoText("设备：配置传感器失败！");
                             btn_pzcgq.Enabled = true;
                         }
-                                   
+
                     }
                     else if (read_buf[2] == 0x30 && read_buf[3] == 0x00)
                     {
@@ -1574,14 +1586,14 @@ namespace 便携式气体检测仪通用配置工具
                             updateInfoText("设备：设置设备信息成功！");
                             Array.Clear(read_buf, 0, read_buflen);
                             read_buflen = 0;
-                           // readMutiReg(0x3000, StructToBytes(deviceInfo).Length);
-                          //  
+                            // readMutiReg(0x3000, StructToBytes(deviceInfo).Length);
+                            //  
                             return;
                         }));
                     }
-                 }
-                  else if (read_buf[1] == 0x03)
-                 {
+                }
+                else if (read_buf[1] == 0x03)
+                {
                     if (read_buflen == 61 || read_buflen == 57)//read_buf[2] == 0x30 && read_buf[3] == 0x00)//保持寄存器地址
                     {
                         byte[] temp = new byte[StructToBytes(deviceInfo).Length];
@@ -1704,38 +1716,38 @@ namespace 便携式气体检测仪通用配置工具
                     else
                     {
                         //MessageBox.Show(Encoding.Default.GetString(read_buf,3,5));// Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit));
-                        updateInfoText("设备密码："+ Encoding.Default.GetString(read_buf, 3, 5));
+                        updateInfoText("设备密码：" + Encoding.Default.GetString(read_buf, 3, 5));
                         setDeviceTime();
                     }
-                 }
-                 else
-                 {
+                }
+                else
+                {
 
-                     
-                 }
-             }
-            
 
-            Array.Clear(read_buf,0,read_buflen);
+                }
+            }
+
+
+            Array.Clear(read_buf, 0, read_buflen);
             read_buflen = 0;
             timer_ref.Start();
             timer_sensorrec.Stop();
-         //   
-            
+            //   
+
         }
         void updateSetSensor(Node sen)
         {
             string name = Encoding.Default.GetString(StructToBytes(sen.data.sensor_Name));
-            
+
             string[] sArray = name.Split('(');// 一定是单引 //分割字符串
-            if(sArray.Length == 2)
+            if (sArray.Length == 2)
             {
                 txb_zwmc.Text = sArray[0];
                 sArray = sArray[1].Split(')');// 一定是单引 //分割字符串
                 txb_fzs.Text = sArray[0];//一氧化碳(CO)
             }
             txb_cgqdw.Text = Encoding.Default.GetString(StructToBytes(sen.data.sensor_Unit));
-          //  MessageBox.Show(sen.data.adch.ToString());
+            //  MessageBox.Show(sen.data.adch.ToString());
             if (sen.data.adch < cmb_cjlx.Items.Count)
             {
                 cmb_cjlx.SelectedIndex = sen.data.adch;
@@ -1749,14 +1761,14 @@ namespace 便携式气体检测仪通用配置工具
             txb_jznd.Text = sen.data.onceConcentration.ToString();
             txb_gbjz.Text = sen.data.highAlarmVal.ToString();
             txb_dbjz.Text = sen.data.lowAlarmVal.ToString();
-          /*  if (sen.data.adch < cmb_bjfs.Items.Count)
-            {
-                cmb_bjfs.SelectedIndex = sen.data.adch;
-            }
-            else
-            {
-                cmb_bjfs.SelectedIndex = 0;
-            }*/
+            /*  if (sen.data.adch < cmb_bjfs.Items.Count)
+              {
+                  cmb_bjfs.SelectedIndex = sen.data.adch;
+              }
+              else
+              {
+                  cmb_bjfs.SelectedIndex = 0;
+              }*/
 
             txb_pbzdz.Text = sen.data.displayFixedValMax.ToString();
             txb_pbzxz.Text = sen.data.displayFixedValMin.ToString();
@@ -1785,17 +1797,17 @@ namespace 便携式气体检测仪通用配置工具
             {
                 cmb_bjfs.SelectedIndex = 0;
             }
-         }
+        }
 
 
         //保存传感器
         private void button5_Click(object sender, EventArgs e)
         {
-            
-            Node sen_buf =new Node();
+
+            Node sen_buf = new Node();
             try
             {
-                         
+
                 byte[] byteArray = new byte[Marshal.SizeOf(typeof(Sensor_Name))];
                 string str_buf = txb_zwmc.Text + "(" + txb_fzs.Text + ")";
                 byte[] tempByte = System.Text.Encoding.Default.GetBytes(str_buf);
@@ -1803,7 +1815,7 @@ namespace 便携式气体检测仪通用配置工具
                 {
                     byteArray[i] = tempByte[i];
                 }
-                
+
                 sen_buf.data.sensor_Name = (Sensor_Name)BytesToStuct(byteArray, typeof(Sensor_Name));
                 byteArray = new byte[Marshal.SizeOf(typeof(Sensor_Unit))];
                 str_buf = txb_cgqdw.Text;
@@ -1860,16 +1872,16 @@ namespace 便携式气体检测仪通用配置工具
                 updateInfoText("您选择了取消保存！");
                 return;
             }
-            
-           
-   
+
+
+
             FileStream fs = new FileStream(dlg.FileName, FileMode.Create, FileAccess.Write);//创建写入文件 
             byte[] array = StructToBytes(sen_buf);
             fs.Write(array, 0, array.Length);
             fs.Close();
 
             updateInfoText("保存成功！");
-           
+
         }
 
         private void btn_bcccgq_Click(object sender, EventArgs e)
@@ -1879,7 +1891,7 @@ namespace 便携式气体检测仪通用配置工具
             dlg.Filter = "配置文件(*.ini)|*.ini";
             dlg.Title = "传感器配置";
             dlg.InitialDirectory = Application.StartupPath + "\\gasset";
-           
+
 
             if (dlg.ShowDialog() == DialogResult.OK)
             {
@@ -1906,19 +1918,21 @@ namespace 便携式气体检测仪通用配置工具
                 return;
             }
 
-           
+
         }
 
         byte[] sensor_array;
+
+        //配置传感器
         private void btn_pzcgq_Click(object sender, EventArgs e)
         {
-     
+
             btn_pzcgq.Enabled = false;
             try
             {
-                
+
                 updateInfoText("主机：开始配置传感器信息！");
-               
+
                 timer_ref.Stop();
                 timer_sensorrec.Stop();
                 Thread.Sleep(100);
@@ -1936,7 +1950,7 @@ namespace 便携式气体检测仪通用配置工具
                     sen.data.onceADVal = sensor[i].data.onceADVal;
                     sen.data.sensorCurentADVal = sensor[i].data.sensorCurentADVal;
                     sen.data.sensorCurentConcentration = sensor[i].data.sensorCurentConcentration;
-                  
+
                     if (checkedListBox1.GetItemChecked(i))
                     {
                         sen.data.zeroConcentration = 0;
@@ -1953,35 +1967,31 @@ namespace 便携式气体检测仪通用配置工具
                 updateInfoText(t.ToString());
             }
 
-                
-            
-            
+            sensor_array = new byte[setSensor.Count * Marshal.SizeOf(typeof(Node))];//将所有该设备传感器数据装入缓存
 
-             sensor_array = new byte[setSensor.Count * Marshal.SizeOf(typeof(Node))];//将所有该设备传感器数据装入缓存
- 
-             byte[] temp_array = new byte[Marshal.SizeOf(typeof(Node))];
+            byte[] temp_array = new byte[Marshal.SizeOf(typeof(Node))];
 
-             for (int i = 0; i < setSensor.Count ; i++)
-             {
-                 temp_array =StructToBytes(setSensor[i]);
-                 for (int j = 0; j < Marshal.SizeOf(typeof(Node));  j++)
-                 {
+            for (int i = 0; i < setSensor.Count; i++)
+            {
+                temp_array = StructToBytes(setSensor[i]);
+                for (int j = 0; j < Marshal.SizeOf(typeof(Node)); j++)
+                {
 
-                     sensor_array[j + i * Marshal.SizeOf(typeof(Node))] = temp_array[j];
+                    sensor_array[j + i * Marshal.SizeOf(typeof(Node))] = temp_array[j];
 
-                 }
+                }
 
-             }
-             byte[] sendArray = new byte[56];
-             for (int j = 0; j < sendArray.Length ; j++)
-             {
+            }
+            byte[] sendArray = new byte[56];
+            for (int j = 0; j < sendArray.Length; j++)
+            {
 
-                  sendArray[j] = sensor_array[j];
+                sendArray[j] = sensor_array[j];
 
-             }
+            }
             writeMutiReg(sendArray, 0x2000);
             //Thread.Sleep(1000);
-           // 
+            // 
         }
 
         private void txb_zwmc_TextChanged(object sender, EventArgs e)
@@ -2034,14 +2044,14 @@ namespace 便携式气体检测仪通用配置工具
         {
             Node tmp = setSensor[0];
 
-            
+
 
             tmp.data.zeroConcentration = 0;
-        //    tmp.data.zeroADVal = (UInt16)(sensor[0].data.sensorCurentADVal / float.Parse(txb_jzdc.Text) * 3.5);
+            //    tmp.data.zeroADVal = (UInt16)(sensor[0].data.sensorCurentADVal / float.Parse(txb_jzdc.Text) * 3.5);
 
 
             tmp.data.onceConcentration = 100;
-          //  tmp.data.onceADVal = (UInt16)(sensor[0].data.sensorCurentADVal / float.Parse(txb_jzdc.Text) * 4.2);
+            //  tmp.data.onceADVal = (UInt16)(sensor[0].data.sensorCurentADVal / float.Parse(txb_jzdc.Text) * 4.2);
 
 
             tmp.data.k = (tmp.data.onceConcentration - tmp.data.zeroConcentration) / (int)(tmp.data.onceADVal - tmp.data.zeroADVal);//计算斜率
@@ -2049,7 +2059,7 @@ namespace 便携式气体检测仪通用配置工具
             setSensor[0] = tmp;
         }
 
-        
+
 
         private void txb_cgqdw_TextChanged(object sender, EventArgs e)
         {
@@ -2069,7 +2079,7 @@ namespace 便携式气体检测仪通用配置工具
                 setSensor[checkedListBox1.SelectedIndex] = sen_buf;
             }
 
-            
+
         }
 
         private void txb_cgqlc_TextChanged(object sender, EventArgs e)
@@ -2136,8 +2146,8 @@ namespace 便携式气体检测仪通用配置工具
             }
 
 
-           
-            
+
+
         }
 
         private void txb_bjfs_TextChanged(object sender, EventArgs e)
@@ -2216,11 +2226,11 @@ namespace 便携式气体检测仪通用配置工具
             if (checkedListBox1.SelectedIndex >= 0)
             {
                 Node sen_buf = setSensor[checkedListBox1.SelectedIndex];
-                
+
                 sen_buf.data.adch = sensor[checkedListBox1.SelectedIndex].data.adch;
                 setSensor[checkedListBox1.SelectedIndex] = sen_buf;
             }
-        
+
         }
 
         private void cmb_bjfs_SelectedIndexChanged(object sender, EventArgs e)
@@ -2252,7 +2262,7 @@ namespace 便携式气体检测仪通用配置工具
 
         private void checkedListBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-         //   Thread.Sleep(50);
+            //   Thread.Sleep(50);
             if (checkedListBox1.SelectedIndex >= 0 && checkedListBox1.SelectedIndex <= 0xffff)
             {
                 if (!Encoding.Default.GetString(StructToBytes(setSensor[checkedListBox1.SelectedIndex].data.sensor_Name)).Trim('\0').Contains("电池") && !Encoding.Default.GetString(StructToBytes(setSensor[checkedListBox1.SelectedIndex].data.sensor_Name)).Trim('\0').Contains("温度"))
@@ -2291,9 +2301,9 @@ namespace 便携式气体检测仪通用配置工具
                 }
                 Node sen_buf = setSensor[checkedListBox1.SelectedIndex];
                 sen_buf.data.sensor_Name = (Sensor_Name)BytesToStuct(byteArray, typeof(Sensor_Name));
-                setSensor[checkedListBox1.SelectedIndex] = sen_buf;          
+                setSensor[checkedListBox1.SelectedIndex] = sen_buf;
                 checkedListBox1.Items[checkedListBox1.SelectedIndex] = str_buf;
-                
+
             }
         }
 
@@ -2327,7 +2337,7 @@ namespace 便携式气体检测仪通用配置工具
 
         private void checkedListBox2_MouseClick(object sender, MouseEventArgs e)
         {
-            
+
         }
 
         private void checkedListBox2_SelectedIndexChanged(object sender, EventArgs e)
@@ -2352,8 +2362,8 @@ namespace 便携式气体检测仪通用配置工具
                     checkedListBox1.Items.Add(Encoding.Default.GetString(StructToBytes(setSensor[i].data.sensor_Name)).TrimEnd('\0'));
                 }
             }
-            if(setSensor.Count > 0)
-            checkedListBox1.SetSelected(setSensor.Count - 1 ,true);
+            if (setSensor.Count > 0)
+                checkedListBox1.SetSelected(setSensor.Count - 1, true);
         }
 
         private void txb_bzxx_TextChanged(object sender, EventArgs e)
@@ -2363,7 +2373,7 @@ namespace 便携式气体检测仪通用配置工具
 
         private void checkedListBox1_MouseClick(object sender, MouseEventArgs e)
         {
-            
+
         }
     }
 }
